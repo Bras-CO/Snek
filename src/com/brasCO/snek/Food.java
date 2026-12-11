@@ -8,29 +8,28 @@ public class Food {
     private Picture picture;
     private Grid grid;
     private Snake snake;
+    private String path = "images/snake_food.png";
 
     public Food(Grid grid) {
         this.grid = grid;
+        getRandomMovement();
+        picture = new Picture(grid.colToX(position.getCol()), grid.rowToY(position.getRow()), path);
+        picture.draw();
+    }
+
+    private void getRandomMovement() {
+        int randomCol = (int) (Math.random() * grid.getCols());
+        int randomRow = (int) (Math.random() * grid.getRows());
+        position = new Position(randomCol, randomRow);
     }
 
     public Position getPosition() {
         return position;
     }
 
-    public void spawn() {
-        int randomCol = (int) (Math.random() * grid.getCols());
-        int randomRow = (int) (Math.random() * grid.getRows());
-        position = new Position(randomCol, randomRow);
-        picture = new Picture(grid.colToX(randomCol), grid.rowToY(randomRow), "images/snake_food.png");
-        picture.draw();
-
-
-    }
-
     public void respawn() {
-        picture.delete();
-        spawn();
-        System.out.println("Yum!");
+        getRandomMovement();
+        picture.translate(grid.colToX(position.getCol()) - picture.getX(), grid.rowToY(position.getRow()) - picture.getY());
     }
 
     public void delete() {

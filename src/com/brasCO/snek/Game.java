@@ -20,7 +20,6 @@ public class Game {
         grid.drawBoard();
         snake = new Snake(grid, Direction.LEFT);
         food = new Food(grid);
-        food.spawn();
         keyboard = new GameKeyboard(snake);
         keyboard.init();
 
