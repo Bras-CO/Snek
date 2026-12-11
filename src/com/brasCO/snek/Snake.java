@@ -77,6 +77,10 @@ public class Snake {
             snake.removeLast();
             snakeBody.removeLast().delete();
         }
-
     }
+
+    public void grow() {
+        shouldGrow = true;
+    }
+
 }

@@ -1,5 +1,7 @@
 package com.brasCO.snek;
 
+import java.util.Objects;
+
 public class Position {
 
     private final int col;
@@ -25,5 +27,10 @@ public class Position {
         }
         return getCol() == ((Position) obj).getCol() &&
                 getRow() == ((Position) obj).getRow();
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getCol(), getRow());
     }
 }
