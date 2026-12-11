@@ -1,0 +1,83 @@
+============SNEK GAME============
+
+	Goal:
+		- Make a snake game (like the ones in the old Nokia phones) to practice Java and Simple Graphics implementation;
+		- No walls: when the snake goes off one side of the grid, it comes back on the opposite side;
+	
+	Build order:
+	1. Grid (checkerboard);
+	2. Direction enum;
+	3. 1-block snake moving on its own;
+	4. Wrap-around;
+	5. Keyboard controls;
+	6. Food;
+	7. Grow when eating;
+	8. Game over when the snake bites itself;
+	9. Add own music to game when it starts;
+	
+	Future ideas: Make the snake head "Big Shaq's head" and make it shout some of it's iconic noises after x amount of eats in a row;
+	
+Classes to make:
+	- Grid: - Rectangle where the game is played;
+		- has cols, rows, final cellSize and padding;
+		- Make a chess-like board where every other square has a different color. Makes the game more appealing to the eye. Colors need to be light so they contrast well with the snake and the food;
+		- draw(): one loop for every col, and inside it one loop for every row;
+			- for each cell: create a Rectangle at that cell's x/y, size cellSize x cellSize;
+			- if (col + row) % 2 == 0 -> color A, else -> color B;
+			- fill it;
+		- getters for cols, rows, cellSize, padding;
+		- colToX(col) / rowToY(row): turn a col/row into pixels (padding + col * cellSize). Snake and Food will use these to know where to draw;
+	
+	- Direction (enum): - UP, DOWN, LEFT, RIGHT;
+		- each one can hold how much it changes col and row (ex: RIGHT = col +1, row +0 / UP = col +0, row -1);
+ 
+	- Game: - Where the game methods that instantiate every other methods live:
+			- Grid object;
+			- Snake object;
+			- Food object;
+			- delay int;
+			- init(): creates the grid and draws it, then instantiates the snake and the food;
+			- start(): - while (true):
+						- snake.move();
+						- if snake's head equals food's position -> snake.grow() + food.respawn();
+						- if snake's head hits its own body -> game over (break);
+						- Thread.sleep(delay) (delay to be defined after trying and see what flows best in-game with actual playing);
+			
+	- Position: - "dumb data", only knows where it is;
+			- has a col;
+			- has a row;
+			- constructor that receives col and row (whoever creates it decides the spot);
+			- getters;
+			- override equals(): two Positions are equal if col AND row match. Without this, the snake can never eat;
+			
+			
+			
+	- Snake: - has a list of Positions (body). Head = first in the list, tail = last in the list;
+		 - has a currentDirection (Direction);
+		 - has a boolean that remembers if it should grow on the next move;
+		 - constructor: starts with 1 Position somewhere on the grid, moving in a random direction;
+		 - move(): - calculate the new head: current head's col/row + currentDirection's change;
+			   - wrap-around: if new col goes past the last col -> col 0; if new col < 0 -> last col. Same for rows;
+			   - add the new head to the FRONT of the list;
+			   - if it should grow -> keep the tail (don't remove it), reset the boolean;
+			   - else -> remove the tail from the END of the list;
+			   - redraw: draw the new head, delete the old tail's rectangle;
+		 - grow(): sets the "grow on next move" boolean to true (the actual growing happens in move);
+		 - setDirection(Direction): what the keyboard will call later. Snake keeps moving in that direction until player changes it;
+		 - getHead()(LMAO): returns the first Position in the list;
+		 - hitsItself(): true if the head's Position equals any other Position in the body;
+ 
+	- Food: - has a Position position;
+		- spawn() / respawn(): picks a random col (0 to cols - 1) and a random row (0 to rows - 1) INSIDE THE GRID, makes a new Position with them, draws it;
+		- getPosition();
+ 
+Later (not now):
+	- Food shouldn't spawn on top of the snake;
+	- Snake can't turn straight back into itself (ex: going RIGHT and pressing LEFT);
+	- Keyboard controls (KeyboardHandler, like Filipe's ambulance);
+	- Score, speed going up as the snake grows;
+	- Soundtrack (Use own beats or own music, still dbf)
+		
+	
+	
+
