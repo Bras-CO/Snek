@@ -30,6 +30,10 @@ public class Grid {
         return row;
     }
 
+    public static int getPadding() {
+        return PADDING;
+    }
+
     public int colToX(int col) {
         return PADDING + CELLSIZE * col;
     }
