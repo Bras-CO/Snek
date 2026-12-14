@@ -7,8 +7,7 @@ public class Food {
     private Position position;
     private Picture picture;
     private Grid grid;
-    private Snake snake;
-    private String path = "images/snake_food.png";
+    private String path = "images//food/red_pill.png";
 
     public Food(Grid grid) {
         this.grid = grid;
@@ -18,9 +17,16 @@ public class Food {
     }
 
     private void getRandomMovement() {
-        int randomCol = (int) (Math.random() * grid.getCols());
-        int randomRow = (int) (Math.random() * grid.getRows());
-        position = new Position(randomCol, randomRow);
+        do {int randomCol = (int) (Math.random() * grid.getCols());
+            int randomRow = (int) (Math.random() * grid.getRows());
+            position = new Position(randomCol, randomRow);
+
+        } while (isBad());
+    }
+
+    public boolean isBad() {
+        return (position.getCol() == 0 || position.getCol() == grid.getCols() - 1) && (position.getRow() == 0 || position.getRow() == grid.getRows() - 1);
+
     }
 
     public Position getPosition() {
