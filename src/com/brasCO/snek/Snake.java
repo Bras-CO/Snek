@@ -29,7 +29,16 @@ public class Snake {
     }
 
     public void setDirection(Direction direction) {
+        if (currentDirection.equals(Direction.LEFT) && direction.equals(Direction.RIGHT)
+                || currentDirection.equals(Direction.UP) && direction.equals(Direction.DOWN)
+                || currentDirection.equals(Direction.RIGHT) && direction.equals(Direction.LEFT)
+                || currentDirection.equals(Direction.DOWN) && direction.equals(Direction.UP)) {
+            return;
+        }
+
         this.currentDirection = direction;
+
+
     }
 
     public Position getHead() {
