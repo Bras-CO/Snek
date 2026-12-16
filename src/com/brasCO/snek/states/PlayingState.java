@@ -26,7 +26,7 @@ public class PlayingState implements State {
         picture.draw();
         grid = new Grid();
         snake = new Snake(grid, Direction.LEFT);
-        food = new Food(grid);
+        food = new Food(grid, snake.getSnake());
         keyboard = new GameKeyboard(snake);
         keyboard.init();
 
@@ -39,7 +39,7 @@ public class PlayingState implements State {
                 System.out.println(snake.getHead().getCol());
                 Thread.sleep(currentSpeed);
                 if (snake.getHead().equals(food.getPosition())) {
-                    food.respawn();
+                    food.respawn(snake.getSnake());
                     snake.grow();
                     if (currentSpeed <= MINIMUM_SLEEP) {
                         currentSpeed = MINIMUM_SLEEP;
