@@ -1,6 +1,5 @@
 package com.brasCO.snek;
 
-import com.codeforall.simplegraphics.graphics.Rectangle;
 import com.codeforall.simplegraphics.pictures.Picture;
 
 import java.util.LinkedList;
@@ -11,6 +10,7 @@ public class Snake {
     private boolean shouldGrow = false;
     private Grid grid;
     private Direction lastDirection;
+    private Picture headPicture;
 
     LinkedList<Position> snake = new LinkedList<>();
     LinkedList<Picture> snakeBody = new LinkedList<>();
@@ -26,8 +26,8 @@ public class Snake {
         int randomCol = (int) (Math.random() * grid.getCols());
         int randomRow = (int) (Math.random() * grid.getRows());
         snake.addFirst(new Position(randomCol, randomRow));
-        snakeBody.addFirst(new Picture(grid.colToX(randomCol), grid.rowToY(randomRow), "image/snake/head_left"));
-        snakeBody.get(0).draw();
+        headPicture = new Picture(grid.colToX(randomCol), grid.rowToY(randomRow), SnakeSprites.valueOf("HEAD_" + direction.name()).getPicPath());
+        headPicture.draw();
 
     }
 
@@ -83,30 +83,37 @@ public class Snake {
 
         } else {
             snake.removeLast();
-            snakeBody.removeLast().delete();
-        }
 
-        if (!snakeBody.isEmpty()) {
-
-        if (lastDirection == currentDirection) {
-            snakeBody.getFirst().delete();
-
-            if (lastDirection.equals(Direction.LEFT) || lastDirection.equals(Direction.RIGHT)) {
-                snakeBody.set(0, new Picture(grid.colToX(snake.getFirst().getCol()), grid.rowToY(snake.getFirst().getRow()), "images/snake/body_horizontal.png"));
-                snakeBody.get(0).draw();
-
-
+            if (!snakeBody.isEmpty()) {
+                snakeBody.removeLast().delete();
             }
-            else {
-                snakeBody.set(0, new Picture(grid.colToX(snake.getFirst().getCol()), grid.rowToY(snake.getFirst().getRow()), "images/snake/body_vertical.png"));
-                snakeBody.get(0).draw();
-            }
+
         }
+
+        if (lastDirection != currentDirection) {
+            headPicture.load(SnakeSprites.valueOf("HEAD_" + currentDirection.name()).getPicPath());
         }
+
+        headPicture.translate(grid.colToX(newCol) - headPicture.getX(), grid.rowToY(newRow) - headPicture.getY());
+
+
+
+//        if (!snakeBody.isEmpty()) {
+//
+//        if (lastDirection == currentDirection) {
+//            snakeBody.getFirst().delete();
+//
+//            if (lastDirection.equals(Direction.LEFT) || lastDirection.equals(Direction.RIGHT)) {
+//
+//
+//            }
+//            else {
+//
+//            }
+//        }
+//        }
 
         snake.addFirst(new Position(newCol, newRow));
-        snakeBody.addFirst(new Picture(grid.colToX(newCol), grid.rowToY(newRow), currentDirection.getPicPath()));
-        snakeBody.get(0).draw();
         lastDirection = currentDirection;
     }
 

@@ -36,8 +36,7 @@ public class PlayingState implements State {
     public State update() {
 
             try {   snake.move();
-                System.out.println(snake.getHead().getCol());
-                Thread.sleep(currentSpeed);
+
                 if (snake.getHead().equals(food.getPosition())) {
                     food.respawn(snake.getSnake());
                     snake.grow();
@@ -52,6 +51,10 @@ public class PlayingState implements State {
                     }
                     System.out.println("Current speed: " + currentSpeed);
                 }
+
+                System.out.println(snake.getHead().getCol());
+                Thread.sleep(currentSpeed);
+
 
 
             } catch (InterruptedException e) {
