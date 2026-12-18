@@ -16,6 +16,8 @@ public class PlayingState implements State {
     private static final int STARTING_SLEEP = 500;
     private static final int MINIMUM_SLEEP = 150;
     private static final int SLEEP_CHECKPOINT = 400;
+    private static final double BIG_MULTIPLIER = 0.03;
+    private static final double SMALL_MULTIPLIER = 0.01;
 
     private int currentSpeed = STARTING_SLEEP;
 
@@ -46,9 +48,9 @@ public class PlayingState implements State {
                 if (currentSpeed <= MINIMUM_SLEEP) {
                     currentSpeed = MINIMUM_SLEEP;
                 } else if (currentSpeed >= SLEEP_CHECKPOINT) {
-                    currentSpeed = (int) (currentSpeed - (STARTING_SLEEP * 0.03));
+                    currentSpeed = (int) (currentSpeed - (STARTING_SLEEP * BIG_MULTIPLIER));
                 } else {
-                    currentSpeed = (int) (currentSpeed - (STARTING_SLEEP * 0.01));
+                    currentSpeed = (int) (currentSpeed - (STARTING_SLEEP * SMALL_MULTIPLIER));
                 }
             }
             System.out.println(currentTime - snakeLastMove);

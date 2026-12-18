@@ -14,6 +14,7 @@ public class Snake {
 
     LinkedList<Position> snake = new LinkedList<>();
     LinkedList<Picture> snakeBody = new LinkedList<>();
+    LinkedList<Direction> snakeDirection = new LinkedList<>();
 
     public LinkedList<Position> getSnake() {
         return snake;
@@ -83,14 +84,17 @@ public class Snake {
                 if (lastDirection.equals(Direction.LEFT) || lastDirection.equals(Direction.RIGHT)) {
                     snakeBody.addFirst(new Picture(grid.colToX(head.getCol()), grid.rowToY(head.getRow()), SnakeSprites.BODY_HORIZONTAL.getPicPath()));
                     snakeBody.get(0).draw();
+                    snakeDirection.addFirst(currentDirection);
 
                 } else if (lastDirection.equals(Direction.DOWN) || lastDirection.equals(Direction.UP)) {
                     snakeBody.addFirst(new Picture(grid.colToX(head.getCol()), grid.rowToY(head.getRow()), SnakeSprites.BODY_VERTICAL.getPicPath()));
                     snakeBody.get(0).draw();
+                    snakeDirection.addFirst(currentDirection);
                 }
             } else {
                 snakeBody.addFirst(new Picture(grid.colToX(head.getCol()), grid.rowToY(head.getRow()), cornerSprite(lastDirection.opposite(), currentDirection) ));
                 snakeBody.get(0).draw();
+                snakeDirection.addFirst(currentDirection);
             }
         }
 
@@ -102,6 +106,7 @@ public class Snake {
 
             if (!snakeBody.isEmpty()) {
                 snakeBody.removeLast().delete();
+                snakeDirection.removeLast();
             }
 
         }
@@ -113,6 +118,11 @@ public class Snake {
         headPicture.translate(grid.colToX(newCol) - headPicture.getX(), grid.rowToY(newRow) - headPicture.getY());
         snake.addFirst(new Position(newCol, newRow));
         lastDirection = currentDirection;
+
+        if (!snakeBody.isEmpty()) {
+            snakeBody.getLast().load(SnakeSprites.valueOf("TAIL_" + snakeDirection.getLast()).getPicPath());
+        }
+
     }
 
     public void grow() {
