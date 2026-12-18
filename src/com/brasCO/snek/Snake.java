@@ -79,12 +79,17 @@ public class Snake {
         }
 
         if (shouldGrow || !(snakeBody.isEmpty())) {
-            if (lastDirection.equals(Direction.LEFT) || lastDirection.equals(Direction.RIGHT)) {
-                snakeBody.addFirst(new Picture(grid.colToX(head.getCol()), grid.rowToY(head.getRow()), SnakeSprites.BODY_HORIZONTAL.getPicPath()));
-                snakeBody.get(0).draw();
+            if (lastDirection == currentDirection) {
+                if (lastDirection.equals(Direction.LEFT) || lastDirection.equals(Direction.RIGHT)) {
+                    snakeBody.addFirst(new Picture(grid.colToX(head.getCol()), grid.rowToY(head.getRow()), SnakeSprites.BODY_HORIZONTAL.getPicPath()));
+                    snakeBody.get(0).draw();
 
-            } else if (lastDirection.equals(Direction.DOWN) || lastDirection.equals(Direction.UP)) {
-                snakeBody.addFirst(new Picture(grid.colToX(head.getCol()), grid.rowToY(head.getRow()), SnakeSprites.BODY_VERTICAL.getPicPath()));
+                } else if (lastDirection.equals(Direction.DOWN) || lastDirection.equals(Direction.UP)) {
+                    snakeBody.addFirst(new Picture(grid.colToX(head.getCol()), grid.rowToY(head.getRow()), SnakeSprites.BODY_VERTICAL.getPicPath()));
+                    snakeBody.get(0).draw();
+                }
+            } else {
+                snakeBody.addFirst(new Picture(grid.colToX(head.getCol()), grid.rowToY(head.getRow()), cornerSprite(lastDirection.opposite(), currentDirection) ));
                 snakeBody.get(0).draw();
             }
         }
@@ -106,23 +111,29 @@ public class Snake {
         }
 
         headPicture.translate(grid.colToX(newCol) - headPicture.getX(), grid.rowToY(newRow) - headPicture.getY());
-
-
-//        if (!snakeBody.isEmpty()) {
-//
-//        if (lastDirection == currentDirection) {
-//            snakeBody.getFirst().delete();
-//
-
-//        }
-//        }
-
         snake.addFirst(new Position(newCol, newRow));
         lastDirection = currentDirection;
     }
 
     public void grow() {
         shouldGrow = true;
+    }
+
+    private String cornerSprite(Direction aSide, Direction bSide) {
+
+        if ((aSide.equals(Direction.UP) && bSide.equals(Direction.LEFT)) || (aSide.equals(Direction.LEFT) && bSide.equals(Direction.UP))) {
+            return SnakeSprites.CORNER_LEFT_UP.getPicPath();
+
+        } else if ((aSide.equals(Direction.UP) && bSide.equals(Direction.RIGHT)) || (aSide.equals(Direction.RIGHT) && bSide.equals(Direction.UP))) {
+            return SnakeSprites.CORNER_UP_RIGHT.getPicPath();
+
+        } else if ((aSide.equals(Direction.DOWN) && bSide.equals(Direction.LEFT)) || (aSide.equals(Direction.LEFT) && bSide.equals(Direction.DOWN))) {
+            return SnakeSprites.CORNER_DOWN_LEFT.getPicPath();
+
+        } else {
+            return SnakeSprites.CORNER_RIGHT_DOWN.getPicPath();
+        }
+
     }
 
 }
