@@ -1,6 +1,6 @@
 package com.brasCO.snek.states;
 
-public interface State {
+public sealed interface State permits PlayingState {
 
     void enter();
     State update();

@@ -2,15 +2,27 @@ package com.brasCO.snek;
 
 import com.codeforall.simplegraphics.pictures.Picture;
 
+import java.util.EnumMap;
 import java.util.LinkedList;
+import java.util.Map;
 
 public class Snake {
 
+    private static final Map<Direction, Direction> OPPOSITE_MAP = new EnumMap<>(Direction.class);
+
+    static {
+        OPPOSITE_MAP.put(Direction.LEFT, Direction.RIGHT);
+        OPPOSITE_MAP.put(Direction.RIGHT, Direction.LEFT);
+        OPPOSITE_MAP.put(Direction.UP, Direction.DOWN);
+        OPPOSITE_MAP.put(Direction.DOWN, Direction.UP);
+    }
+
+
     private Direction currentDirection;
     private boolean shouldGrow = false;
-    private Grid grid;
+    private final Grid grid;
     private Direction lastDirection;
-    private Picture headPicture;
+    private final Picture headPicture;
 
     LinkedList<Position> snake = new LinkedList<>();
     LinkedList<Picture> snakeBody = new LinkedList<>();
@@ -33,14 +45,20 @@ public class Snake {
     }
 
     public void setDirection(Direction direction) {
-        if (currentDirection.equals(Direction.LEFT) && direction.equals(Direction.RIGHT)
-                || currentDirection.equals(Direction.UP) && direction.equals(Direction.DOWN)
-                || currentDirection.equals(Direction.RIGHT) && direction.equals(Direction.LEFT)
-                || currentDirection.equals(Direction.DOWN) && direction.equals(Direction.UP)) {
-            return;
+        if (!OPPOSITE_MAP.get(lastDirection).equals(direction)){
+            this.currentDirection = direction;
+
+
         }
 
-        this.currentDirection = direction;
+//        if (lastDirection.equals(Direction.LEFT) && direction.equals(Direction.RIGHT)
+//                || lastDirection.equals(Direction.UP) && direction.equals(Direction.DOWN)
+//                || lastDirection.equals(Direction.RIGHT) && direction.equals(Direction.LEFT)
+//                || lastDirection.equals(Direction.DOWN) && direction.equals(Direction.UP)) {
+//            return;
+//        }
+
+//        this.currentDirection = direction;
 
     }
 
@@ -92,7 +110,7 @@ public class Snake {
                     snakeDirection.addFirst(currentDirection);
                 }
             } else {
-                snakeBody.addFirst(new Picture(grid.colToX(head.getCol()), grid.rowToY(head.getRow()), cornerSprite(lastDirection.opposite(), currentDirection) ));
+                snakeBody.addFirst(new Picture(grid.colToX(head.getCol()), grid.rowToY(head.getRow()), cornerSprite(lastDirection.opposite(), currentDirection)));
                 snakeBody.get(0).draw();
                 snakeDirection.addFirst(currentDirection);
             }
