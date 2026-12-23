@@ -13,9 +13,9 @@ public final class PlayingState implements State {
     private long snakeLastMove;
 
     private final String imagePath = "images/menus/arena1.png";
-    private static final int STARTING_SLEEP = 400;
-    private static final int MINIMUM_SLEEP = 100;
-    private static final int SLEEP_CHECKPOINT = 350;
+    private static final int STARTING_SLEEP = 250;
+    private static final int MINIMUM_SLEEP = 50;
+    private static final int SLEEP_CHECKPOINT = 180;
     private static final double BIG_MULTIPLIER = 0.03;
     private static final double SMALL_MULTIPLIER = 0.01;
 
@@ -46,7 +46,7 @@ public final class PlayingState implements State {
                 Position body = snake.getSnake().get(i);
 
                 if (snake.getHead().equals(body)) {
-                    System.out.println("Game Over!");
+                    return new GameOverState(this);
                 }
             }
 
@@ -69,9 +69,15 @@ public final class PlayingState implements State {
 
     }
 
+    public void clear() {
+        snake.delete();
+        food.delete();
+        picture.delete();
+        keyboard.delete();
+    }
+
     @Override
     public void exit() {
-
-
+        //I want the screen to freeze, clear already handles that
     }
 }
