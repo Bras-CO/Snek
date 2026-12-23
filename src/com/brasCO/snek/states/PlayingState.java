@@ -3,19 +3,19 @@ package com.brasCO.snek.states;
 import com.brasCO.snek.*;
 import com.codeforall.simplegraphics.pictures.Picture;
 
-public class PlayingState implements State {
+public final class PlayingState implements State {
 
     private Picture picture;
     private Snake snake;
     private Grid grid;
     private GameKeyboard keyboard;
     private Food food;
-    private String imagePath = "images/menus/arena1.png";
     private long snakeLastMove;
 
-    private static final int STARTING_SLEEP = 500;
-    private static final int MINIMUM_SLEEP = 150;
-    private static final int SLEEP_CHECKPOINT = 400;
+    private final String imagePath = "images/menus/arena1.png";
+    private static final int STARTING_SLEEP = 400;
+    private static final int MINIMUM_SLEEP = 100;
+    private static final int SLEEP_CHECKPOINT = 350;
     private static final double BIG_MULTIPLIER = 0.03;
     private static final double SMALL_MULTIPLIER = 0.01;
 
@@ -42,6 +42,14 @@ public class PlayingState implements State {
         if (currentTime - snakeLastMove >= currentSpeed) {
             snake.move();
 
+            for (int i = 1; i < snake.getSnake().size(); i++) {
+                Position body = snake.getSnake().get(i);
+
+                if (snake.getHead().equals(body)) {
+                    System.out.println("Game Over!");
+                }
+            }
+
             if (snake.getHead().equals(food.getPosition())) {
                 food.respawn(snake.getSnake());
                 snake.grow();
@@ -53,7 +61,6 @@ public class PlayingState implements State {
                     currentSpeed = (int) (currentSpeed - (STARTING_SLEEP * SMALL_MULTIPLIER));
                 }
             }
-            System.out.println(currentTime - snakeLastMove);
             snakeLastMove = currentTime;
         }
 
@@ -64,6 +71,7 @@ public class PlayingState implements State {
 
     @Override
     public void exit() {
+
 
     }
 }
