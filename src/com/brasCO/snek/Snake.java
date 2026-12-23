@@ -47,19 +47,7 @@ public class Snake {
     public void setDirection(Direction direction) {
         if (!OPPOSITE_MAP.get(lastDirection).equals(direction)){
             this.currentDirection = direction;
-
-
         }
-
-//        if (lastDirection.equals(Direction.LEFT) && direction.equals(Direction.RIGHT)
-//                || lastDirection.equals(Direction.UP) && direction.equals(Direction.DOWN)
-//                || lastDirection.equals(Direction.RIGHT) && direction.equals(Direction.LEFT)
-//                || lastDirection.equals(Direction.DOWN) && direction.equals(Direction.UP)) {
-//            return;
-//        }
-
-//        this.currentDirection = direction;
-
     }
 
     public Position getHead() {
@@ -162,6 +150,16 @@ public class Snake {
             return SnakeSprites.CORNER_RIGHT_DOWN.getPicPath();
         }
 
+    }
+
+    public void delete() {
+        headPicture.delete();
+        for (Picture snakePic : snakeBody) {
+            snakePic.delete();
+        }
+        snakeBody.clear();
+        snake.clear();
+        snakeDirection.clear();
     }
 
 }
