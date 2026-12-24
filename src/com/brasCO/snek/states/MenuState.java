@@ -1,5 +1,6 @@
 package com.brasCO.snek.states;
 
+import com.brasCO.snek.ui.SoundManager;
 import com.codeforall.simplegraphics.keyboard.Keyboard;
 import com.codeforall.simplegraphics.keyboard.KeyboardEvent;
 import com.codeforall.simplegraphics.keyboard.KeyboardEventType;
@@ -14,6 +15,8 @@ public final class MenuState implements State, KeyboardHandler {
     private Picture picture;
     private Picture arrow;
     private Keyboard keyboard;
+    private SoundManager sound;
+
     private final List<KeyboardEvent> keyList = new LinkedList<>();
     private final int[] allKeys = {KeyboardEvent.KEY_UP, KeyboardEvent.KEY_DOWN, KeyboardEvent.KEY_ENTER};
 
@@ -39,6 +42,8 @@ public final class MenuState implements State, KeyboardHandler {
         picture.draw();
         arrow = new Picture(ARROW_X, ARROW_Y[selected], ARROW_PATH);
         arrow.draw();
+
+        sound.playMusic("snek_menu", 0);
 
         keyboard = new Keyboard(this);
 
