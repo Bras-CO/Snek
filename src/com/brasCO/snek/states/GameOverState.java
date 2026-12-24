@@ -20,8 +20,9 @@ public final class GameOverState implements State, KeyboardHandler {
 
     private boolean goBack = false;
 
-    public GameOverState(PlayingState oldState) {
+    public GameOverState(PlayingState oldState, SoundManager sound) {
         this.oldState = oldState;
+        this.sound = sound;
     }
 
     @Override
@@ -39,7 +40,7 @@ public final class GameOverState implements State, KeyboardHandler {
     public State update() {
 
         if (goBack) {
-            return new PlayingState();
+            return new PlayingState(sound);
         }
 
         return this;

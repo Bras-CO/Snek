@@ -36,6 +36,10 @@ public final class MenuState implements State, KeyboardHandler {
     private static final int CREDITS = 4;
     private static final int EXIT = 5;
 
+    public MenuState(SoundManager sound) {
+        this.sound = sound;
+    }
+
     @Override
     public void enter() {
         picture = new Picture(0, 0, MENU_PATH);
@@ -64,7 +68,7 @@ public final class MenuState implements State, KeyboardHandler {
 
             switch (selected) {
                 case PLAY -> {
-                    return new PlayingState();
+                    return new PlayingState(sound);
                 }
                 case SOUND -> {
                     return this;
