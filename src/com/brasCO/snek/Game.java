@@ -1,5 +1,6 @@
 package com.brasCO.snek;
 
+import com.brasCO.snek.states.MenuState;
 import com.brasCO.snek.states.PlayingState;
 import com.brasCO.snek.states.State;
 
@@ -14,7 +15,7 @@ public class Game {
     private State currentState;
 
     public void init() {
-        currentState = new PlayingState();
+        currentState = new MenuState();
         currentState.enter();
 
     }
