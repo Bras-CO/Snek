@@ -3,6 +3,7 @@ package com.brasCO.snek;
 import com.brasCO.snek.states.MenuState;
 import com.brasCO.snek.states.PlayingState;
 import com.brasCO.snek.states.State;
+import com.brasCO.snek.ui.SoundManager;
 
 import java.awt.*;
 
@@ -13,9 +14,11 @@ public class Game {
     private boolean isRunning = true;
 
     private State currentState;
+    private SoundManager sound;
 
     public void init() {
-        currentState = new MenuState();
+        sound = new SoundManager();
+        currentState = new MenuState(sound);
         currentState.enter();
 
     }

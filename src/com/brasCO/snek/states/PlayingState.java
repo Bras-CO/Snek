@@ -24,6 +24,10 @@ public final class PlayingState implements State {
 
     private int currentSpeed = STARTING_SLEEP;
 
+    public PlayingState(SoundManager sound) {
+        this.sound = sound;
+    }
+
     @Override
     public void enter() {
         picture = new Picture(0, 0, imagePath);
@@ -50,7 +54,7 @@ public final class PlayingState implements State {
                 Position body = snake.getSnake().get(i);
 
                 if (snake.getHead().equals(body)) {
-                    return new GameOverState(this);
+                    return new GameOverState(this, sound);
                 }
             }
 
