@@ -1,5 +1,6 @@
 package com.brasCO.snek.states;
 
+import com.brasCO.snek.ui.SoundManager;
 import com.codeforall.simplegraphics.keyboard.Keyboard;
 import com.codeforall.simplegraphics.keyboard.KeyboardEvent;
 import com.codeforall.simplegraphics.keyboard.KeyboardEventType;
@@ -12,6 +13,7 @@ public final class GameOverState implements State, KeyboardHandler {
     private Picture overlay;
     private KeyboardEvent key;
     private final PlayingState oldState;
+    private SoundManager sound;
 
     private static final int MIDDLE_X = 480;
     private static final int MIDDLE_Y = 291;
@@ -48,6 +50,7 @@ public final class GameOverState implements State, KeyboardHandler {
         overlay.delete();
         keyboard.removeEventListener(key);
         oldState.clear();
+        sound.stopAll();
 
     }
 

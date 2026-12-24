@@ -1,7 +1,4 @@
-package com.brasCO.snek;
-
-import com.codeforall.simplegraphics.graphics.Color;
-import com.codeforall.simplegraphics.graphics.Rectangle;
+package com.brasCO.snek.ui;
 
 public class Grid {
 

@@ -1,6 +1,8 @@
 package com.brasCO.snek.states;
 
 import com.brasCO.snek.*;
+import com.brasCO.snek.ui.Grid;
+import com.brasCO.snek.ui.SoundManager;
 import com.codeforall.simplegraphics.pictures.Picture;
 
 public final class PlayingState implements State {
@@ -10,6 +12,7 @@ public final class PlayingState implements State {
     private Grid grid;
     private GameKeyboard keyboard;
     private Food food;
+    private SoundManager sound;
     private long snakeLastMove;
 
     private final String imagePath = "images/menus/arena1.png";
@@ -25,6 +28,7 @@ public final class PlayingState implements State {
     public void enter() {
         picture = new Picture(0, 0, imagePath);
         picture.draw();
+        sound.playMusic("snek_soundtrack", 0);
         grid = new Grid();
         snake = new Snake(grid, Direction.LEFT);
         food = new Food(grid, snake.getSnake());

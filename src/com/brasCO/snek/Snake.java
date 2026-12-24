@@ -1,5 +1,6 @@
 package com.brasCO.snek;
 
+import com.brasCO.snek.ui.Grid;
 import com.codeforall.simplegraphics.pictures.Picture;
 
 import java.util.EnumMap;
