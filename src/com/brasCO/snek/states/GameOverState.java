@@ -17,6 +17,10 @@ public final class GameOverState implements State, KeyboardHandler {
 
     private static final int MIDDLE_X = 480;
     private static final int MIDDLE_Y = 291;
+    private static final int BACK_X = 580;
+    private static final int BACK_Y = 980;
+    private static final String BACK_PATH = "images/menus/press_esc.png";
+    private static final String OVERLAY_PATH = "images/menus/game_over_overlay.png";
 
     private boolean goBack = false;
 
@@ -27,13 +31,15 @@ public final class GameOverState implements State, KeyboardHandler {
 
     @Override
     public void enter() {
-        overlay = new Picture(MIDDLE_X, MIDDLE_Y, "images/menus/game_over_overlay.png");
+        overlay = new Picture(MIDDLE_X, MIDDLE_Y, OVERLAY_PATH);
         overlay.draw();
         keyboard = new Keyboard(this);
         key = new KeyboardEvent();
         key.setKey(KeyboardEvent.KEY_ESC);
         key.setKeyboardEventType(KeyboardEventType.KEY_PRESSED);
         keyboard.addEventListener(key);
+        Picture backButton = new Picture(BACK_X, BACK_Y, BACK_PATH);
+        backButton.draw();
     }
 
     @Override

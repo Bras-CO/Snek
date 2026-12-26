@@ -15,6 +15,10 @@ public final class InfoState implements State, KeyboardHandler {
     private Keyboard keyboard;
     private KeyboardEvent key;
 
+    private static final int BACK_X = 580;
+    private static final int BACK_Y = 980;
+    private static final String BACK_PATH = "images/menus/press_esc.png";
+
     private boolean goBack = false;
 
     public InfoState(SoundManager sound, String imagePath) {
@@ -31,6 +35,8 @@ public final class InfoState implements State, KeyboardHandler {
         key.setKey(KeyboardEvent.KEY_ESC);
         key.setKeyboardEventType(KeyboardEventType.KEY_PRESSED);
         keyboard.addEventListener(key);
+        Picture backPicture = new Picture(BACK_X, BACK_Y, BACK_PATH);
+        backPicture.draw();
 
     }
 
