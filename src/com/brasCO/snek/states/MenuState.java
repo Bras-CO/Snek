@@ -27,6 +27,9 @@ public final class MenuState implements State, KeyboardHandler {
     private static final String ARROW_PATH = "images/menus/arrow.png";
     private static final String HIGHSCORES_PATH = "images/menus/highscores.png";
     private static final String HOWTOPLAY_PATH = "images/menus/howtoplay.png";
+    private static final String CONFIRM_CLICK = "menu_confirm";
+    private static final String SELECT_CLICK = "menu_selecting";
+    private static final String BACK_CLICK = "back_sound";
 
     private static final int ARROW_X = 715;
     private static final int[] ARROW_Y = {463, 551, 639, 727, 815, 903};
@@ -111,6 +114,7 @@ public final class MenuState implements State, KeyboardHandler {
     private void moveArrow(int direction) {
 
         int previous = selected;
+        sound.playEffect(SELECT_CLICK);
 
         selected += direction;
         if (selected < 0) {
@@ -132,6 +136,7 @@ public final class MenuState implements State, KeyboardHandler {
         }
         if (keyboardEvent.getKey() == KeyboardEvent.KEY_ENTER) {
             confirm = true;
+            sound.playEffect(CONFIRM_CLICK);
         }
     }
 
