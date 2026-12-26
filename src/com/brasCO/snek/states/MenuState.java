@@ -25,6 +25,9 @@ public final class MenuState implements State, KeyboardHandler {
 
     private static final String MENU_PATH = "images/menus/menu.png";
     private static final String ARROW_PATH = "images/menus/arrow.png";
+    private static final String SOUNDS_PATH = "images/menus/sounds.png";
+    private static final String HIGHSCORES_PATH = "images/menus/highscores.png";
+    private static final String HOWTOPLAY_PATH = "images/menus/howtoplay.png";
 
     private static final int ARROW_X = 715;
     private static final int[] ARROW_Y = {463, 551, 639, 727, 815, 903};
@@ -71,13 +74,13 @@ public final class MenuState implements State, KeyboardHandler {
                     return new PlayingState(sound);
                 }
                 case SOUND -> {
-                    return this;
+                    return new InfoState(sound, SOUNDS_PATH);
                 }
                 case HIGHSCORES -> {
-                    return this;
+                    return new InfoState(sound, HIGHSCORES_PATH);
                 }
                 case HOW_TO_PLAY -> {
-                    return this;
+                    return new InfoState(sound, HOWTOPLAY_PATH);
                 }
                 case CREDITS -> {
                     return this;
