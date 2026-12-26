@@ -19,7 +19,7 @@ public final class GameOverState implements State, KeyboardHandler {
     private static final int MIDDLE_X = 480;
     private static final int MIDDLE_Y = 291;
     private static final int BACK_X = 580;
-    private static final int BACK_Y = 980;
+    private static final int BACK_Y = 850;
     private static final String BACK_PATH = "images/menus/press_esc.png";
     private static final String OVERLAY_PATH = "images/menus/game_over_overlay.png";
 
