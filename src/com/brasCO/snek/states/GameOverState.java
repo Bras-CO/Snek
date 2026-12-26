@@ -40,7 +40,7 @@ public final class GameOverState implements State, KeyboardHandler {
     public State update() {
 
         if (goBack) {
-            return new PlayingState(sound);
+            return new MenuState(sound);
         }
 
         return this;
