@@ -11,6 +11,7 @@ public final class GameOverState implements State, KeyboardHandler {
 
     private Keyboard keyboard;
     private Picture overlay;
+    private Picture backPicture;
     private KeyboardEvent key;
     private final PlayingState oldState;
     private SoundManager sound;
@@ -38,8 +39,8 @@ public final class GameOverState implements State, KeyboardHandler {
         key.setKey(KeyboardEvent.KEY_ESC);
         key.setKeyboardEventType(KeyboardEventType.KEY_PRESSED);
         keyboard.addEventListener(key);
-        Picture backButton = new Picture(BACK_X, BACK_Y, BACK_PATH);
-        backButton.draw();
+        backPicture = new Picture(BACK_X, BACK_Y, BACK_PATH);
+        backPicture.draw();
     }
 
     @Override
@@ -55,6 +56,7 @@ public final class GameOverState implements State, KeyboardHandler {
     @Override
     public void exit() {
         overlay.delete();
+        backPicture.delete();
         keyboard.removeEventListener(key);
         oldState.clear();
         sound.stopAll();

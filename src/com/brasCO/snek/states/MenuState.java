@@ -50,7 +50,9 @@ public final class MenuState implements State, KeyboardHandler {
         arrow = new Picture(ARROW_X, ARROW_Y[selected], ARROW_PATH);
         arrow.draw();
 
-        sound.playMusic("snek_menu", 0);
+        if (!sound.isMusicPlaying("snek_menu")) {
+            sound.playMusic("snek_menu", 0);
+        }
 
         keyboard = new Keyboard(this);
 

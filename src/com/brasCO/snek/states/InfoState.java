@@ -12,6 +12,7 @@ public final class InfoState implements State, KeyboardHandler {
     private SoundManager sound;
     private String imagePath;
     private Picture picture;
+    private Picture backPicture;
     private Keyboard keyboard;
     private KeyboardEvent key;
 
@@ -35,7 +36,7 @@ public final class InfoState implements State, KeyboardHandler {
         key.setKey(KeyboardEvent.KEY_ESC);
         key.setKeyboardEventType(KeyboardEventType.KEY_PRESSED);
         keyboard.addEventListener(key);
-        Picture backPicture = new Picture(BACK_X, BACK_Y, BACK_PATH);
+        backPicture = new Picture(BACK_X, BACK_Y, BACK_PATH);
         backPicture.draw();
 
     }
@@ -53,6 +54,7 @@ public final class InfoState implements State, KeyboardHandler {
     @Override
     public void exit() {
         picture.delete();
+        backPicture.delete();
         keyboard.removeEventListener(key);
 
     }
