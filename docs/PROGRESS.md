@@ -172,7 +172,20 @@ It's not merged yet. The review caught two things: a missing `.png` in a file pa
 
 **What I'm proud of:** I asked for less help tonight and wrote most of it myself. I had already built similar classes, and I had my sound settings from Windborne as a reference, but that's kind of the point. The things I struggled with before are now things I can reuse.
 
-Then I went to bed with a head full of new ideas: special foods, hearts, a real score... The game keeps growing! 🌱
+**The ideas.** I was already on my way to bed when they started coming. The game keeps growing! 🌱
+
+*Coming soon:*
+
+- 🐢 **Slow the game down** a little bit
+- 🏭 **New foods, built with the Factory pattern**, that spawn every once in a while. The good one multiplies your points. The bad one was going to take a chunk off the snake's body, but that didn't really make sense, so...
+- ❤️❤️ **Hearts!** Every bad food takes one away. I started with 3, then figured 2 is enough. Lose both and it's game over
+- 🏆 **A real score**, with points for every food and highscores that actually get saved
+- 🧹 **Enums for all my file paths**, because I'm tired of copy-pasting them
+
+*Further down the road:*
+
+- 🏛️ **A shrinking arena:** after a certain amount of points, the arena gets smaller
+- 🎤 **Big Shaq voicelines** when you eat, maybe even with sound combos. His head doesn't fit the theme at all, but his voice? Maybe 🤣
 
 But first, the bootcamp assignment. For real this time. 😅
 
@@ -245,4 +258,7 @@ But first, the bootcamp assignment. For real this time. 😅
 
 ### 💭 Someday
 - [ ] The arena gets smaller after a certain amount of points
-- [ ] The Big Shaq head 😂
+- [ ] Big Shaq voicelines when you eat food, with sound combos 🤣
+
+### 🪦 Probably Never
+- [ ] The Big Shaq head 😂 *(doesn't fit the theme at all)*
