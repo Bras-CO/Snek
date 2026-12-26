@@ -10,7 +10,7 @@ public class Food {
     private Position position;
     private Picture picture;
     private Grid grid;
-    private String path = "images//food/red_pill.png";
+    private String path = "images//food/cacao.png";
 
     public Food(Grid grid, LinkedList<Position> occupiedPositions) {
         this.grid = grid;
