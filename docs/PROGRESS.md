@@ -15,6 +15,7 @@
 - [Chapter 5: Death, Done Properly](#-chapter-5-death-done-properly)
 - [Chapter 6: Christmas Eve Drop](#-chapter-6-christmas-eve-drop)
 - [Intermission](#-intermission)
+- [Chapter 7: So Much for the Intermission](#-chapter-7-so-much-for-the-intermission)
 - [🧠 Learning Experiences](#-learning-experiences)
 - [📊 Status Board](#-status-board)
 
@@ -149,6 +150,34 @@ So I'm pausing it to finish my bootcamp assignment (due **4 Jan**), and I'll com
 
 ---
 
+## 🌙 Chapter 7: So Much for the Intermission
+**Sat, 26 Dec**, *1:45 AM to 4 AM*
+
+I said I was pausing Snek. That lasted two days.
+
+**The ghost corner.** Every now and then, a corner would just go missing and the tail would point the wrong way. Only *sometimes*, which is the worst kind of bug.
+
+It turned out to be my first **race condition**. Key presses run on a different thread from the game loop, so if I pressed a key at the exact moment the snake was moving, the direction changed *halfway through the move*. The snake went down but wrote "right" in its diary. The fix: copy the direction once at the start of `move()` and only use that copy.
+
+**InfoState.** One class that shows a picture and goes back with Esc. Give it a different image and it's a different screen, so Highscores and How to Play both came out of the same class.
+
+Two bugs came with it:
+
+- 🎶 The menu song restarted every time I came back. Now it checks if the song is already playing first
+- 👻 The "Press ESC" picture was never deleted. I couldn't even see it, because the next screen was covering it, but the copies kept piling up underneath
+
+**SoundSettingsState.** The big one of the night: its own screen, with an arrow to pick Music or Effects, and left and right to change the volume. The menus also got their own sounds for selecting, confirming and going back.
+
+It's not merged yet. The review caught two things: a missing `.png` in a file path, and my volume bars being drawn on top of the gold frame.
+
+**What I'm proud of:** I asked for less help tonight and wrote most of it myself. I had already built similar classes, and I had my sound settings from Windborne as a reference, but that's kind of the point. The things I struggled with before are now things I can reuse.
+
+Then I went to bed with a head full of new ideas: special foods, hearts, a real score... The game keeps growing! 🌱
+
+But first, the bootcamp assignment. For real this time. 😅
+
+---
+
 ## 🧠 Learning Experiences
 
 *The walls I hit and how I got over them.*
@@ -170,6 +199,10 @@ So I'm pausing it to finish my bootcamp assignment (due **4 Jan**), and I'll com
 | 13 | Music threw an NPE | "The path is wrong" | The SoundManager was declared but never created | Declaring a variable ≠ creating an object. Check for `new` before checking paths |
 | 14 | Lag after restarting | "Something's leaking in my code" | Profiling showed the loop got *faster* after restarts and nothing was left behind on screen | Measure before you blame your code *(still investigating)* |
 | 15 | Audio too big for GitHub | "50MB is the limit" | 50MB only warns you. 100MB is the actual block | Know the real limits. Git LFS exists for big files |
+| 16 | Corners went missing, but only sometimes | "It's random" | A key press changed the direction in the middle of `move()`, because input runs on another thread | Copy the value **once** at the start and use the copy until the end |
+| 17 | The menu song kept restarting | "Entering the menu starts the song" | It was still playing, and I was starting it again on top | Check if it's already playing before you play it |
+| 18 | Invisible overlays piling up | "Nothing's left on screen" | The picture was a local variable in `enter()`, so `exit()` couldn't reach it to delete it | If `exit()` has to clean it up, it needs to be a **field** |
+| 19 | Couldn't check for Esc inside `update()` | "I'll just read the key there" | The key event only exists inside `keyPressed` | `keyPressed` flips a flag, `update()` reads it |
 
 ### Patterns I actually understand now
 - **State pattern:** each screen runs itself, and `update()` returns who's next
@@ -191,13 +224,25 @@ So I'm pausing it to finish my bootcamp assignment (due **4 Jan**), and I'll com
 - [x] Main menu (Play + Exit)
 - [x] Original soundtrack + menu theme
 - [x] Double-tap reverse bug fixed
+- [x] Mid-move turning bug fixed (missing corners + wrong tail)
+- [x] How to Play screen + Highscores screen (empty for now)
+- [x] Menu music keeps playing between screens
 
 ### 🔜 Next
-- [ ] Sound effects (Snek-specific, replacing the Windborne ones)
-- [ ] Score + highscores
-- [ ] Sound / How to Play / Credits screens
+- [ ] Finish the Sounds screen: fix the Esc overlay path + the volume bars, then merge (menu sound effects come with it)
+- [ ] Clean-up: move all the image and sound paths into enums, no more copy-pasting them
+- [ ] Slow the game down a little
+- [ ] Score: points for every food
+- [ ] Food factory: different foods that spawn every once in a while
+  - [ ] 🌟 Good food: a points multiplier
+  - [ ] ☠️ Bad food: costs you a heart
+- [ ] ❤️❤️ Two hearts: lose both and it's game over
+- [ ] Saved highscores on the Highscores screen
+- [ ] In-game sound effects
+- [ ] Credits screen
 - [ ] Smooth movement (interpolation), head first
-- [ ] Clean-up pass + runnable JAR on GitHub Releases
+- [ ] Runnable JAR on GitHub Releases
 
 ### 💭 Someday
+- [ ] The arena gets smaller after a certain amount of points
 - [ ] The Big Shaq head 😂
