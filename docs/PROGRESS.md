@@ -159,7 +159,7 @@ So I'm pausing it to finish my bootcamp assignment (due **4 Jan**), and I'll com
 | 2 | Movement stuttered on Linux | "My loop timing is wrong" | The loop was fine. Linux was buffering screen updates | Sometimes the problem is the platform, not your logic |
 | 3 | Food spawned on the snake | "Just pick a random spot" | Random doesn't care where the snake is | Reroll until the spot is valid, and override `equals` + `hashCode` so `contains()` actually works |
 | 4 | Infinite loop in the food code | "The loop is fine" | I wrote `while` where I meant `if` | Read loop conditions out loud: *"while this is true, keep going..."* |
-| 5 | The snake could reverse into itself | "Just block the opposite key" | Pressing two keys fast between moves could still flip it | Check against the direction you **last moved**, not the last key pressed *(fix still pending)* |
+| 5 | The snake could reverse into itself | "Just block the opposite key" | Pressing two keys fast between moves could still flip it | Check against the direction you **last moved**, not the last key pressed |
 | 6 | Corners looked wrong | "One direction is enough" | A corner depends on where you came from **and** where you're going | Track `lastDirection` **and** `currentDirection` |
 | 7 | The tail pointed the wrong way | "Use the snake's direction" | The tail is one move behind, and it has its own direction | Keep a list of directions next to the list of positions |
 | 8 | Old pictures stayed on screen | "`clear()` removes them" | `clear()` only empties the list. The pictures were still drawn | Screen and memory are separate: `delete()` first, then `clear()` |
@@ -190,10 +190,10 @@ So I'm pausing it to finish my bootcamp assignment (due **4 Jan**), and I'll com
 - [x] Self-collision → Game Over with a frozen board
 - [x] Main menu (Play + Exit)
 - [x] Original soundtrack + menu theme
+- [x] Double-tap reverse bug fixed
 
 ### 🔜 Next
 - [ ] Sound effects (Snek-specific, replacing the Windborne ones)
-- [ ] Fix the double-tap reverse bug
 - [ ] Score + highscores
 - [ ] Sound / How to Play / Credits screens
 - [ ] Smooth movement (interpolation), head first
