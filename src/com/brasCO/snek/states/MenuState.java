@@ -1,6 +1,7 @@
 package com.brasCO.snek.states;
 
 import com.brasCO.snek.paths.ImagePaths;
+import com.brasCO.snek.paths.SoundPaths;
 import com.brasCO.snek.ui.SoundManager;
 import com.codeforall.simplegraphics.keyboard.Keyboard;
 import com.codeforall.simplegraphics.keyboard.KeyboardEvent;
@@ -24,9 +25,6 @@ public final class MenuState implements State, KeyboardHandler {
     private int selected = PLAY;
     private boolean confirm = false;
 
-    private static final String CONFIRM_CLICK = "menu_confirm";
-    private static final String SELECT_CLICK = "menu_selecting";
-    private static final String BACK_CLICK = "back_sound";
 
     private static final int ARROW_X = 715;
     private static final int[] ARROW_Y = {463, 551, 639, 727, 815, 903};
@@ -49,8 +47,8 @@ public final class MenuState implements State, KeyboardHandler {
         arrow = new Picture(ARROW_X, ARROW_Y[selected], ImagePaths.ARROW.getImagePath());
         arrow.draw();
 
-        if (!sound.isMusicPlaying("snek_menu")) {
-            sound.playMusic("snek_menu", 0);
+        if (!sound.isMusicPlaying(SoundPaths.MENU_MUSIC.getSoundPath())) {
+            sound.playMusic(SoundPaths.MENU_MUSIC.getSoundPath(), 0);
         }
 
         keyboard = new Keyboard(this);
@@ -111,7 +109,7 @@ public final class MenuState implements State, KeyboardHandler {
     private void moveArrow(int direction) {
 
         int previous = selected;
-        sound.playEffect(SELECT_CLICK);
+        sound.playEffect(SoundPaths.MENU_SELECTING.getSoundPath());
 
         selected += direction;
         if (selected < 0) {
@@ -133,7 +131,7 @@ public final class MenuState implements State, KeyboardHandler {
         }
         if (keyboardEvent.getKey() == KeyboardEvent.KEY_ENTER) {
             confirm = true;
-            sound.playEffect(CONFIRM_CLICK);
+            sound.playEffect(SoundPaths.MENU_CONFIRM.getSoundPath());
         }
     }
 

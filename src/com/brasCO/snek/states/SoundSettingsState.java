@@ -1,6 +1,7 @@
 package com.brasCO.snek.states;
 
 import com.brasCO.snek.paths.ImagePaths;
+import com.brasCO.snek.paths.SoundPaths;
 import com.brasCO.snek.ui.SoundManager;
 import com.codeforall.simplegraphics.keyboard.Keyboard;
 import com.codeforall.simplegraphics.keyboard.KeyboardEvent;
@@ -30,10 +31,6 @@ public final class SoundSettingsState implements State, KeyboardHandler {
 
     private final List<KeyboardEvent> keyList = new LinkedList<>();
     private final int[] allKeys = {KeyboardEvent.KEY_UP, KeyboardEvent.KEY_DOWN, KeyboardEvent.KEY_ESC, KeyboardEvent.KEY_LEFT, KeyboardEvent.KEY_RIGHT};
-
-    private static final String CONFIRM_CLICK = "menu_confirm";
-    private static final String SELECT_CLICK = "menu_selecting";
-    private static final String BACK_CLICK = "back_sound";
 
     private static final int SELECT_MUSIC = 0;
     private static final int SELECT_EFFECTS = 1;
@@ -129,26 +126,26 @@ public final class SoundSettingsState implements State, KeyboardHandler {
     public void keyPressed(KeyboardEvent keyboardEvent) {
         if (keyboardEvent.getKey() == KeyboardEvent.KEY_DOWN && selected == SELECT_MUSIC) {
             selected = SELECT_EFFECTS;
-            sound.playEffect(SELECT_CLICK);
+            sound.playEffect(SoundPaths.MENU_SELECTING.getSoundPath());
             arrow.translate(0, ARROW_Y[1] - ARROW_Y[0]);
         }
         else if (keyboardEvent.getKey() == KeyboardEvent.KEY_UP && selected == SELECT_EFFECTS) {
             selected = SELECT_MUSIC;
-            sound.playEffect(SELECT_CLICK);
+            sound.playEffect(SoundPaths.MENU_SELECTING.getSoundPath());
             arrow.translate(0, ARROW_Y[0] - ARROW_Y[1]);
         }
         if (keyboardEvent.getKey() == KeyboardEvent.KEY_LEFT) {
             changeVolume(-1);
             drawBars();
-            sound.playEffect(CONFIRM_CLICK);
+            sound.playEffect(SoundPaths.MENU_CONFIRM.getSoundPath());
         }
         if (keyboardEvent.getKey() == KeyboardEvent.KEY_RIGHT) {
          changeVolume(1);
          drawBars();
-         sound.playEffect(CONFIRM_CLICK);
+         sound.playEffect(SoundPaths.MENU_CONFIRM.getSoundPath());
         }
         if (keyboardEvent.getKey() == KeyboardEvent.KEY_ESC) {
-            sound.playEffect(BACK_CLICK);
+            sound.playEffect(SoundPaths.BACK_SOUND.getSoundPath());
             confirm = true;
             goBack = true;
         }

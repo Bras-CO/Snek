@@ -2,6 +2,7 @@ package com.brasCO.snek.states;
 
 import com.brasCO.snek.*;
 import com.brasCO.snek.paths.ImagePaths;
+import com.brasCO.snek.paths.SoundPaths;
 import com.brasCO.snek.ui.Grid;
 import com.brasCO.snek.ui.SoundManager;
 import com.codeforall.simplegraphics.pictures.Picture;
@@ -32,7 +33,7 @@ public final class PlayingState implements State {
     public void enter() {
         picture = new Picture(0, 0, ImagePaths.ARENA.getImagePath());
         picture.draw();
-        sound.playMusic("snek_soundtrack", 0);
+        sound.playMusic(SoundPaths.GAME_SOUNDTRACK.getSoundPath(), 0);
         grid = new Grid();
         snake = new Snake(grid, Direction.LEFT);
         food = new Food(grid, snake.getSnake());

@@ -1,6 +1,7 @@
 package com.brasCO.snek.states;
 
 import com.brasCO.snek.paths.ImagePaths;
+import com.brasCO.snek.paths.SoundPaths;
 import com.brasCO.snek.ui.SoundManager;
 import com.codeforall.simplegraphics.keyboard.Keyboard;
 import com.codeforall.simplegraphics.keyboard.KeyboardEvent;
