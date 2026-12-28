@@ -32,7 +32,7 @@ public final class SoundSettingsState implements State, KeyboardHandler {
 
     private static final String BACKGROUND = "images/menus/sounds.png";
     private static final String ARROW_PATH = "images/menus/arrow.png";
-    private static final String BACK_PATH = "images/menus/press_esc";
+    private static final String BACK_PATH = "images/menus/press_esc.png";
     private static final String CONFIRM_CLICK = "menu_confirm";
     private static final String SELECT_CLICK = "menu_selecting";
     private static final String BACK_CLICK = "back_sound";
