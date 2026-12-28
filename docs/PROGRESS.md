@@ -16,6 +16,7 @@
 - [Chapter 6: Christmas Eve Drop](#-chapter-6-christmas-eve-drop)
 - [Intermission](#-intermission)
 - [Chapter 7: So Much for the Intermission](#-chapter-7-so-much-for-the-intermission)
+- [Chapter 8: Click Me!](#-chapter-8-click-me)
 - [🧠 Learning Experiences](#-learning-experiences)
 - [📊 Status Board](#-status-board)
 
@@ -191,6 +192,35 @@ But first, the bootcamp assignment. For real this time. 😅
 
 ---
 
+## 🖱️ Chapter 8: Click Me!
+**Mon, 28 Dec**, *1:20 AM to 3:35 AM*
+
+The assignment is done, a week early, so I came back with zero guilt: **Snek time!**
+
+**The curse of the missing `.png`.** First job: finish the Sounds screen. I moved the volume bars inside the gold frame, wrote "fix ESC overlay path" in the commit, pushed it... and never fixed the path. It took a second commit, called *"Overlay fixed fr now"*. This time it was. The Sounds screen is finally in the game.
+
+**The enums.** That missing `.png` is exactly why I wanted these. The same paths were typed out in class after class, so one of them was bound to be wrong. Now every image lives in `ImagePaths` and every sound in `SoundPaths`.
+
+The best part is the small one. Every sound also knows if it's an effect or music, so the `SoundManager` just loops through the enum and loads all the effects by itself. A new sound effect is now **one line**.
+
+**The credits.** I got a pixel version of me, earring and hoodie included, standing in the middle of an Aztec temple. 😂 Under it there's my GitHub and a little hand saying *"Click Me!"*
+
+Which means it had to actually be clickable, and I had never used the mouse in code before.
+
+It works a lot like the keyboard: you tell it who's listening, and it calls you when something happens. The hard part was knowing if the click was **inside the box**. I had one `if` for the x that printed `here`, and another for the y that printed `also here`, and it kept saying `here` when I was nowhere near the button.
+
+Each `if` was only answering half the question. The x alone is a tall strip across the whole screen, and the y alone is a wide one. The button is only where they **cross**. So: one `if`, four checks, all joined with `&&`.
+
+Now you click it and my GitHub opens in your browser. 🎉
+
+**The art drop.** Then I went a bit crazy with new images: hearts, a score plaque, a golden maize with a countdown ring around it, +1 and +3 popups, a pause panel, a red flash for when you get hurt, and even torches that move.
+
+None of it is in the game yet. But I can see where this is going, and I can't wait. 🌽
+
+*To be continued...*
+
+---
+
 ## 🧠 Learning Experiences
 
 *The walls I hit and how I got over them.*
@@ -216,11 +246,18 @@ But first, the bootcamp assignment. For real this time. 😅
 | 17 | The menu song kept restarting | "Entering the menu starts the song" | It was still playing, and I was starting it again on top | Check if it's already playing before you play it |
 | 18 | Invisible overlays piling up | "Nothing's left on screen" | The picture was a local variable in `enter()`, so `exit()` couldn't reach it to delete it | If `exit()` has to clean it up, it needs to be a **field** |
 | 19 | Couldn't check for Esc inside `update()` | "I'll just read the key there" | The key event only exists inside `keyPressed` | `keyPressed` flips a flag, `update()` reads it |
+| 20 | Fixed a path in the commit message, but not in the code | "Done, push it" | I changed everything else and missed that one line | Run it and **look** before pushing, and read the diff |
+| 21 | The same path typed out in 3 different classes | "Copy, paste, done" | Every copy is one more chance to get it wrong | Write it **once** in an enum and use it everywhere |
+| 22 | The button reacted to clicks far away from it | "One `if` for x, one for y" | Each `if` only checked half of the box | All four sides have to be true **at the same time**: one `if` with `&&` |
+| 23 | Clicks landed lower than they should | "The mouse uses the same coordinates as my pictures" | The mouse counts from the top of the window, title bar included | Leave some room for it when checking the y |
+| 24 | Opening a browser could crash the game | "Every computer can do this" | Not every system supports Java's `Desktop` | Ask first with `isDesktopSupported()` |
 
 ### Patterns I actually understand now
 - **State pattern:** each screen runs itself, and `update()` returns who's next
 - **Game loop:** update → draw → sleep, at a fixed rate, with the snake on its own timer
 - **Passing things down instead of making new ones:** one SoundManager and one game handed from state to state
+- **Enums that carry data:** each constant knows its own path, and looping through `values()` does the boring work for me
+- **Listeners:** the keyboard and the mouse work the same way, I say what I care about and they call me
 
 ---
 
@@ -240,20 +277,22 @@ But first, the bootcamp assignment. For real this time. 😅
 - [x] Mid-move turning bug fixed (missing corners + wrong tail)
 - [x] How to Play screen + Highscores screen (empty for now)
 - [x] Menu music keeps playing between screens
+- [x] Sounds screen with music and effects volume
+- [x] Menu sound effects
+- [x] All image and sound paths moved into enums
+- [x] Credits screen with a clickable GitHub button
 
 ### 🔜 Next
-- [ ] Finish the Sounds screen: fix the Esc overlay path + the volume bars, then merge (menu sound effects come with it)
-- [ ] Clean-up: move all the image and sound paths into enums, no more copy-pasting them
 - [ ] Slow the game down a little
-- [ ] Score: points for every food
+- [ ] Score: points for every food, shown on the new score plaque
 - [ ] Food factory: different foods that spawn every once in a while
-  - [ ] 🌟 Good food: a points multiplier
+  - [ ] 🌽 Golden maize: worth more points, with a countdown before it disappears
   - [ ] ☠️ Bad food: costs you a heart
 - [ ] ❤️❤️ Two hearts: lose both and it's game over
-- [ ] Saved highscores on the Highscores screen
+- [ ] Saved highscores on the Highscores screen, with a New High Score panel
 - [ ] In-game sound effects
-- [ ] Credits screen
 - [ ] Smooth movement (interpolation), head first
+- [ ] Polish: moving torches, spawn sparkles, floating points, red flash when hurt, pause
 - [ ] Runnable JAR on GitHub Releases
 
 ### 💭 Someday
