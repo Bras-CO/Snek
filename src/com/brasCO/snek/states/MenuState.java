@@ -1,5 +1,6 @@
 package com.brasCO.snek.states;
 
+import com.brasCO.snek.paths.ImagePaths;
 import com.brasCO.snek.ui.SoundManager;
 import com.codeforall.simplegraphics.keyboard.Keyboard;
 import com.codeforall.simplegraphics.keyboard.KeyboardEvent;
@@ -23,10 +24,6 @@ public final class MenuState implements State, KeyboardHandler {
     private int selected = PLAY;
     private boolean confirm = false;
 
-    private static final String MENU_PATH = "images/menus/menu.png";
-    private static final String ARROW_PATH = "images/menus/arrow.png";
-    private static final String HIGHSCORES_PATH = "images/menus/highscores.png";
-    private static final String HOWTOPLAY_PATH = "images/menus/howtoplay.png";
     private static final String CONFIRM_CLICK = "menu_confirm";
     private static final String SELECT_CLICK = "menu_selecting";
     private static final String BACK_CLICK = "back_sound";
@@ -47,9 +44,9 @@ public final class MenuState implements State, KeyboardHandler {
 
     @Override
     public void enter() {
-        picture = new Picture(0, 0, MENU_PATH);
+        picture = new Picture(0, 0, ImagePaths.MENU.getImagePath());
         picture.draw();
-        arrow = new Picture(ARROW_X, ARROW_Y[selected], ARROW_PATH);
+        arrow = new Picture(ARROW_X, ARROW_Y[selected], ImagePaths.ARROW.getImagePath());
         arrow.draw();
 
         if (!sound.isMusicPlaying("snek_menu")) {
@@ -81,10 +78,10 @@ public final class MenuState implements State, KeyboardHandler {
                     return new SoundSettingsState(sound);
                 }
                 case HIGHSCORES -> {
-                    return new InfoState(sound, HIGHSCORES_PATH);
+                    return new InfoState(sound, ImagePaths.HIGHSCORES.getImagePath());
                 }
                 case HOW_TO_PLAY -> {
-                    return new InfoState(sound, HOWTOPLAY_PATH);
+                    return new InfoState(sound, ImagePaths.HOW_TO_PLAY.getImagePath());
                 }
                 case CREDITS -> {
                     return this;

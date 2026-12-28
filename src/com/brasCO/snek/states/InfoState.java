@@ -1,5 +1,6 @@
 package com.brasCO.snek.states;
 
+import com.brasCO.snek.paths.ImagePaths;
 import com.brasCO.snek.ui.SoundManager;
 import com.codeforall.simplegraphics.keyboard.Keyboard;
 import com.codeforall.simplegraphics.keyboard.KeyboardEvent;
@@ -18,8 +19,7 @@ public final class InfoState implements State, KeyboardHandler {
 
     private static final int BACK_X = 580;
     private static final int BACK_Y = 980;
-    private static final String BACK_PATH = "images/menus/press_esc.png";
-    private static final String BACK_CLICK = "back_sound";
+    private static final String BACK_CLICK_SOUND = "back_sound";
 
     private boolean goBack = false;
 
@@ -37,7 +37,7 @@ public final class InfoState implements State, KeyboardHandler {
         key.setKey(KeyboardEvent.KEY_ESC);
         key.setKeyboardEventType(KeyboardEventType.KEY_PRESSED);
         keyboard.addEventListener(key);
-        backPicture = new Picture(BACK_X, BACK_Y, BACK_PATH);
+        backPicture = new Picture(BACK_X, BACK_Y, ImagePaths.PRESS_ESC.getImagePath());
         backPicture.draw();
 
     }
@@ -46,7 +46,7 @@ public final class InfoState implements State, KeyboardHandler {
     public State update() {
 
         if (goBack) {
-            sound.playEffect(BACK_CLICK);
+            sound.playEffect(BACK_CLICK_SOUND);
             return new MenuState(sound);
         }
 

@@ -1,4 +1,4 @@
-package com.brasCO.snek;
+package com.brasCO.snek.paths;
 
 public enum SnakeSprites {
     BODY_HORIZONTAL("images/snake/body_horizontal.png"),

@@ -1,5 +1,6 @@
 package com.brasCO.snek.states;
 
+import com.brasCO.snek.paths.ImagePaths;
 import com.brasCO.snek.ui.SoundManager;
 import com.codeforall.simplegraphics.keyboard.Keyboard;
 import com.codeforall.simplegraphics.keyboard.KeyboardEvent;
@@ -30,9 +31,6 @@ public final class SoundSettingsState implements State, KeyboardHandler {
     private final List<KeyboardEvent> keyList = new LinkedList<>();
     private final int[] allKeys = {KeyboardEvent.KEY_UP, KeyboardEvent.KEY_DOWN, KeyboardEvent.KEY_ESC, KeyboardEvent.KEY_LEFT, KeyboardEvent.KEY_RIGHT};
 
-    private static final String BACKGROUND = "images/menus/sounds.png";
-    private static final String ARROW_PATH = "images/menus/arrow.png";
-    private static final String BACK_PATH = "images/menus/press_esc.png";
     private static final String CONFIRM_CLICK = "menu_confirm";
     private static final String SELECT_CLICK = "menu_selecting";
     private static final String BACK_CLICK = "back_sound";
@@ -60,11 +58,11 @@ public final class SoundSettingsState implements State, KeyboardHandler {
 
     @Override
     public void enter() {
-        picture = new Picture(0, 0, BACKGROUND);
+        picture = new Picture(0, 0, ImagePaths.SOUNDS.getImagePath());
         picture.draw();
-        backPicture = new Picture(BACK_X, BACK_Y, BACK_PATH);
+        backPicture = new Picture(BACK_X, BACK_Y, ImagePaths.PRESS_ESC.getImagePath());
         backPicture.draw();
-        arrow = new Picture(ARROW_X, ARROW_Y[0], ARROW_PATH);
+        arrow = new Picture(ARROW_X, ARROW_Y[0], ImagePaths.ARROW.getImagePath());
         arrow.draw();
         drawBars();
         keyboard = new Keyboard(this);
