@@ -19,6 +19,7 @@ public final class InfoState implements State, KeyboardHandler {
     private static final int BACK_X = 580;
     private static final int BACK_Y = 980;
     private static final String BACK_PATH = "images/menus/press_esc.png";
+    private static final String BACK_CLICK = "back_sound";
 
     private boolean goBack = false;
 
@@ -45,6 +46,7 @@ public final class InfoState implements State, KeyboardHandler {
     public State update() {
 
         if (goBack) {
+            sound.playEffect(BACK_CLICK);
             return new MenuState(sound);
         }
 

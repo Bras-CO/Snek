@@ -99,22 +99,9 @@ public class SoundManager {
     }
 
     public SoundManager() {
-        loadEffect("armor_power_up_player");
-        loadEffect("boulder_hit_opponent");
-        loadEffect("bullet_firing_player");
-        loadEffect("flame_hit_player_opponent");
-        loadEffect("health_heart");
-        loadEffect("ice_ball_hit");
-        loadEffect("jetpack");
-        loadEffect("lightning_opponent");
-        loadEffect("menu_click_sound");
-        loadEffect("obstacle_throwing");
-        loadEffect("player_hit");
-        loadEffect("enemy_hit");
+        loadEffect("back_sound");
+        loadEffect("menu_confirm");
         loadEffect("menu_selecting");
-        loadEffect("new_opponent_spawn");
-        loadEffect("rock_hit");
-        loadEffect("boulder_destroyed");
 
     }
 
