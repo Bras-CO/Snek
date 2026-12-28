@@ -82,7 +82,7 @@ public final class MenuState implements State, KeyboardHandler {
                     return new InfoState(sound, ImagePaths.HOW_TO_PLAY.getImagePath());
                 }
                 case CREDITS -> {
-                    return this;
+                    return new CreditsState(sound);
                 }
                 case EXIT -> {
                     System.exit(0);
