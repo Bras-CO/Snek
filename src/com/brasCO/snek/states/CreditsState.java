@@ -7,9 +7,16 @@ import com.codeforall.simplegraphics.keyboard.Keyboard;
 import com.codeforall.simplegraphics.keyboard.KeyboardEvent;
 import com.codeforall.simplegraphics.keyboard.KeyboardEventType;
 import com.codeforall.simplegraphics.keyboard.KeyboardHandler;
+import com.codeforall.simplegraphics.mouse.Mouse;
 import com.codeforall.simplegraphics.mouse.MouseEvent;
+import com.codeforall.simplegraphics.mouse.MouseEventType;
 import com.codeforall.simplegraphics.mouse.MouseHandler;
 import com.codeforall.simplegraphics.pictures.Picture;
+
+import javax.swing.*;
+import java.awt.*;
+import java.io.IOException;
+import java.net.URI;
 
 public final class CreditsState implements State, MouseHandler, KeyboardHandler {
 
@@ -18,11 +25,13 @@ public final class CreditsState implements State, MouseHandler, KeyboardHandler 
     private SoundManager sound;
     private Keyboard keyboard;
     private KeyboardEvent key;
+    private Mouse mouse;
+    private Desktop desktop;
 
     private boolean goBack = false;
 
     private static final int[] GIT_BOX_X = {672, 1245};
-    private static final int[] GIT_BOX_Y = {836, 928};
+    private static final int[] GIT_BOX_Y = {860, 970};
     private static final int BACK_X = 580;
     private static final int BACK_Y = 980;
 
@@ -38,10 +47,15 @@ public final class CreditsState implements State, MouseHandler, KeyboardHandler 
         pressEsc.draw();
 
         keyboard = new Keyboard(this);
+        mouse = new Mouse(this);
+        desktop = Desktop.getDesktop();
+
         key = new KeyboardEvent();
         key.setKey(KeyboardEvent.KEY_ESC);
         key.setKeyboardEventType(KeyboardEventType.KEY_PRESSED);
+
         keyboard.addEventListener(key);
+        mouse.addEventListener(MouseEventType.MOUSE_CLICKED);
 
     }
 
@@ -59,12 +73,20 @@ public final class CreditsState implements State, MouseHandler, KeyboardHandler 
         picture.delete();
         pressEsc.delete();
         keyboard.removeEventListener(key);
+        mouse.removeEventListener(MouseEventType.MOUSE_CLICKED);
 
     }
 
     @Override
     public void mouseClicked(MouseEvent mouseEvent) {
-
+        if (mouseEvent.getX() > GIT_BOX_X[0] && mouseEvent.getX() < GIT_BOX_X[1]
+                && mouseEvent.getY() > GIT_BOX_Y[0] && mouseEvent.getY() < GIT_BOX_Y[1]) {
+            try {
+                desktop.browse(URI.create("https://github.com/Bras-CO"));
+            } catch (IOException e) {
+                System.out.println("Provided link is not available anymore. User might have changed names.");
+            }
+        }
     }
 
     @Override
