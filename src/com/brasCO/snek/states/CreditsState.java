@@ -83,7 +83,7 @@ public final class CreditsState implements State, MouseHandler, KeyboardHandler 
                 desktop = Desktop.getDesktop();
                 desktop.browse(URI.create("https://github.com/Bras-CO"));
             } catch (IOException e) {
-                System.out.println("Could not open the broswer");
+                System.out.println("Could not open the browser");
             }
         }
     }
