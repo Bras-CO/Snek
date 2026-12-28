@@ -1,5 +1,6 @@
 package com.brasCO.snek;
 
+import com.brasCO.snek.paths.ImagePaths;
 import com.brasCO.snek.ui.Grid;
 import com.codeforall.simplegraphics.pictures.Picture;
 
@@ -10,12 +11,11 @@ public class Food {
     private Position position;
     private Picture picture;
     private Grid grid;
-    private String path = "images//food/cacao.png";
 
     public Food(Grid grid, LinkedList<Position> occupiedPositions) {
         this.grid = grid;
         getRandomMovement(occupiedPositions);
-        picture = new Picture(grid.colToX(position.getCol()), grid.rowToY(position.getRow()), path);
+        picture = new Picture(grid.colToX(position.getCol()), grid.rowToY(position.getRow()), ImagePaths.CACAO.getImagePath());
         picture.draw();
     }
 

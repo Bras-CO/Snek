@@ -1,6 +1,8 @@
 package com.brasCO.snek.states;
 
 import com.brasCO.snek.*;
+import com.brasCO.snek.paths.ImagePaths;
+import com.brasCO.snek.paths.SoundPaths;
 import com.brasCO.snek.ui.Grid;
 import com.brasCO.snek.ui.SoundManager;
 import com.codeforall.simplegraphics.pictures.Picture;
@@ -15,7 +17,6 @@ public final class PlayingState implements State {
     private SoundManager sound;
     private long snakeLastMove;
 
-    private final String imagePath = "images/menus/arena1.png";
     private static final int STARTING_SLEEP = 250;
     private static final int MINIMUM_SLEEP = 50;
     private static final int SLEEP_CHECKPOINT = 180;
@@ -30,9 +31,9 @@ public final class PlayingState implements State {
 
     @Override
     public void enter() {
-        picture = new Picture(0, 0, imagePath);
+        picture = new Picture(0, 0, ImagePaths.ARENA.getImagePath());
         picture.draw();
-        sound.playMusic("snek_soundtrack", 0);
+        sound.playMusic(SoundPaths.GAME_SOUNDTRACK.getSoundPath(), 0);
         grid = new Grid();
         snake = new Snake(grid, Direction.LEFT);
         food = new Food(grid, snake.getSnake());
