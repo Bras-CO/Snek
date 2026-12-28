@@ -41,11 +41,11 @@ public final class SoundSettingsState implements State, KeyboardHandler {
     private static final int SELECT_EFFECTS = 1;
     private int selected = SELECT_MUSIC;
 
-    private static final int BOX_X = 600;
-    private static final int MUSIC_BOX_Y = 486;
-    private static final int EFFECTS_BOX_Y = 671;
-    private static final int BOX_WIDTH = 720;
-    private static final int BOX_HEIGHT = 70;
+    private static final int BOX_X = 643;
+    private static final int MUSIC_BOX_Y = 504;
+    private static final int EFFECTS_BOX_Y = 689;
+    private static final int BOX_WIDTH = 634;
+    private static final int BOX_HEIGHT = 34;
 
     private static final int ARROW_X = 660;
     private static final int[] ARROW_Y = {417, 602};
@@ -86,8 +86,8 @@ public final class SoundSettingsState implements State, KeyboardHandler {
         }
         musicRectangle = new Rectangle(BOX_X, MUSIC_BOX_Y, (double) (BOX_WIDTH * sound.getMusicLevel()) / 10, BOX_HEIGHT);
         effectsRectangle = new Rectangle(BOX_X, EFFECTS_BOX_Y, (double) (BOX_WIDTH * sound.getEffectsLevel()) / 10, BOX_HEIGHT);
-        musicRectangle.setColor(Color.RED);
-        effectsRectangle.setColor(Color.RED);
+        musicRectangle.setColor(Color.GREEN);
+        effectsRectangle.setColor(Color.GREEN);
         musicRectangle.fill();
         effectsRectangle.fill();
     }
