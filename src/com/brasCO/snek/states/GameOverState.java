@@ -1,7 +1,6 @@
 package com.brasCO.snek.states;
 
 import com.brasCO.snek.paths.ImagePaths;
-import com.brasCO.snek.paths.SoundPaths;
 import com.brasCO.snek.ui.SoundManager;
 import com.codeforall.simplegraphics.keyboard.Keyboard;
 import com.codeforall.simplegraphics.keyboard.KeyboardEvent;
@@ -16,7 +15,7 @@ public final class GameOverState implements State, KeyboardHandler {
     private Picture backPicture;
     private KeyboardEvent key;
     private final PlayingState oldState;
-    private SoundManager sound;
+    private final SoundManager sound;
 
     private static final int MIDDLE_X = 480;
     private static final int MIDDLE_Y = 291;

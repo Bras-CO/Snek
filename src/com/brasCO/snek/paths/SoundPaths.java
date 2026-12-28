@@ -7,8 +7,8 @@ public enum SoundPaths {
     MENU_MUSIC("snek_menu", "Music"),
     GAME_SOUNDTRACK("snek_soundtrack", "Music");
 
-    private String soundPath;
-    private String soundType;
+    private final String soundPath;
+    private final String soundType;
 
     SoundPaths(String soundPath, String soundType) {
         this.soundPath = soundPath;

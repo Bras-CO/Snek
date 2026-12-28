@@ -1,5 +1,8 @@
 package com.brasCO.snek.ui;
 
+import com.brasCO.snek.paths.ImagePaths;
+import com.brasCO.snek.paths.SoundPaths;
+
 import javax.sound.sampled.*;
 import java.net.URL;
 import java.util.HashMap;
@@ -99,9 +102,12 @@ public class SoundManager {
     }
 
     public SoundManager() {
-        loadEffect("back_sound");
-        loadEffect("menu_confirm");
-        loadEffect("menu_selecting");
+
+        for (SoundPaths sound : SoundPaths.values()) {
+            if (sound.getSoundType().equals("Effect")) {
+                loadEffect(sound.getSoundPath());
+            }
+        }
 
     }
 
