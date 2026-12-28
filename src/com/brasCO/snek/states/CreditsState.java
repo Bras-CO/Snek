@@ -13,7 +13,6 @@ import com.codeforall.simplegraphics.mouse.MouseEventType;
 import com.codeforall.simplegraphics.mouse.MouseHandler;
 import com.codeforall.simplegraphics.pictures.Picture;
 
-import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 import java.net.URI;
@@ -48,7 +47,6 @@ public final class CreditsState implements State, MouseHandler, KeyboardHandler 
 
         keyboard = new Keyboard(this);
         mouse = new Mouse(this);
-        desktop = Desktop.getDesktop();
 
         key = new KeyboardEvent();
         key.setKey(KeyboardEvent.KEY_ESC);
@@ -82,9 +80,10 @@ public final class CreditsState implements State, MouseHandler, KeyboardHandler 
         if (mouseEvent.getX() > GIT_BOX_X[0] && mouseEvent.getX() < GIT_BOX_X[1]
                 && mouseEvent.getY() > GIT_BOX_Y[0] && mouseEvent.getY() < GIT_BOX_Y[1]) {
             try {
+                desktop = Desktop.getDesktop();
                 desktop.browse(URI.create("https://github.com/Bras-CO"));
             } catch (IOException e) {
-                System.out.println("Provided link is not available anymore. User might have changed names.");
+                System.out.println("Could not open the broswer");
             }
         }
     }
