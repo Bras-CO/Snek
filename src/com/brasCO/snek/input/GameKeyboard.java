@@ -1,5 +1,7 @@
-package com.brasCO.snek;
+package com.brasCO.snek.input;
 
+import com.brasCO.snek.snake.Snake;
+import com.brasCO.snek.movement.Direction;
 import com.codeforall.simplegraphics.keyboard.Keyboard;
 import com.codeforall.simplegraphics.keyboard.KeyboardEvent;
 import com.codeforall.simplegraphics.keyboard.KeyboardEventType;
