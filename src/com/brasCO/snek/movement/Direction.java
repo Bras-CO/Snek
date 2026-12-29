@@ -1,4 +1,4 @@
-package com.brasCO.snek;
+package com.brasCO.snek.movement;
 
 import com.codeforall.simplegraphics.keyboard.KeyboardEvent;
 

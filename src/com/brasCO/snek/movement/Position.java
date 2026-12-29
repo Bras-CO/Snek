@@ -1,4 +1,4 @@
-package com.brasCO.snek;
+package com.brasCO.snek.movement;
 
 import java.util.Objects;
 

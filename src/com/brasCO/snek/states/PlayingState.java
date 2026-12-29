@@ -1,8 +1,12 @@
 package com.brasCO.snek.states;
 
-import com.brasCO.snek.*;
+import com.brasCO.snek.food.Food;
+import com.brasCO.snek.input.GameKeyboard;
+import com.brasCO.snek.movement.Direction;
+import com.brasCO.snek.movement.Position;
 import com.brasCO.snek.paths.ImagePaths;
 import com.brasCO.snek.paths.SoundPaths;
+import com.brasCO.snek.snake.Snake;
 import com.brasCO.snek.ui.Grid;
 import com.brasCO.snek.ui.SoundManager;
 import com.codeforall.simplegraphics.pictures.Picture;

@@ -1,5 +1,6 @@
-package com.brasCO.snek;
+package com.brasCO.snek.food;
 
+import com.brasCO.snek.movement.Position;
 import com.brasCO.snek.paths.ImagePaths;
 import com.brasCO.snek.ui.Grid;
 import com.codeforall.simplegraphics.pictures.Picture;
