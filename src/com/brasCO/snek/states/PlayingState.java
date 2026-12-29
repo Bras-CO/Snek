@@ -18,10 +18,14 @@ public final class PlayingState implements State {
 
     private Picture picture;
     private Snake snake;
+
     private Grid grid;
     private GameKeyboard keyboard;
+
     private Food food;
     private FoodFactory foodFactory;
+    private Food specialFood;
+
     private SoundManager sound;
     private Score score;
     private ScoreHUD scoreHUD;
@@ -35,7 +39,6 @@ public final class PlayingState implements State {
     private static final double BIG_MULTIPLIER = 0.03;
     private static final double SMALL_MULTIPLIER = 0.01;
 
-    private static final int REGULAR_POINTS = 100;
     private static final int DOUBLE_POINTS = 2;
     private static final int STREAK_POINTS = 5;
     private static final int STREAK_CHECKPOINT = 10;
@@ -97,6 +100,9 @@ public final class PlayingState implements State {
                 scoreHUD.update(score.getPoints());
                 food.delete();
                 food = foodFactory.createFood(snake.getSnake());
+                if (specialFood == null) {
+                    specialFood = foodFactory.createSpecialFood(snake.getSnake());
+                }
                 snake.grow();
                 if (currentSpeed <= MINIMUM_SLEEP) {
                     currentSpeed = MINIMUM_SLEEP;
@@ -120,6 +126,9 @@ public final class PlayingState implements State {
         picture.delete();
         keyboard.delete();
         scoreHUD.delete();
+        if (specialFood != null) {
+            specialFood.delete();
+        }
     }
 
     @Override

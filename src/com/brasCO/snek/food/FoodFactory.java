@@ -17,4 +17,17 @@ public class FoodFactory {
     public Food createFood(LinkedList<Position> occupiedPosition) {
         return new Cacao(grid, occupiedPosition);
     }
+
+    public Food createSpecialFood(LinkedList<Position> occupiedPosition) {
+        double roll = Math.random();
+
+        if (roll < 0.2) {
+            return new GoldenMaize(grid, occupiedPosition);
+        } else if (roll < 0.35) {
+            return new RedPill(grid, occupiedPosition);
+        }
+        else {
+            return null;
+        }
+    }
 }
