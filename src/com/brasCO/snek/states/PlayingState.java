@@ -9,6 +9,7 @@ import com.brasCO.snek.paths.SoundPaths;
 import com.brasCO.snek.score.Score;
 import com.brasCO.snek.snake.Snake;
 import com.brasCO.snek.ui.Grid;
+import com.brasCO.snek.ui.ScoreHUD;
 import com.brasCO.snek.ui.SoundManager;
 import com.codeforall.simplegraphics.pictures.Picture;
 
@@ -21,6 +22,7 @@ public final class PlayingState implements State {
     private Food food;
     private SoundManager sound;
     private Score score;
+    private ScoreHUD scoreHUD;
 
     private long snakeLastMove;
     private int timesEaten = 0;
@@ -34,7 +36,7 @@ public final class PlayingState implements State {
     private static final int REGULAR_POINTS = 100;
     private static final int DOUBLE_POINTS = REGULAR_POINTS * 2;
     private static final int STREAK_POINTS = REGULAR_POINTS * 5;
-    private static final int STREAK_CHECKPOINT = 9;
+    private static final int STREAK_CHECKPOINT = 10;
 
     private int currentSpeed = STARTING_SLEEP;
 
@@ -58,6 +60,8 @@ public final class PlayingState implements State {
         snakeLastMove = System.currentTimeMillis();
 
         score = new Score();
+        scoreHUD = new ScoreHUD();
+        scoreHUD.draw();
 
     }
 
@@ -86,6 +90,7 @@ public final class PlayingState implements State {
                     } else {
                         score.addPoints(REGULAR_POINTS);
                     }
+                scoreHUD.update(score.getPoints());
                 food.respawn(snake.getSnake());
                 snake.grow();
                 if (currentSpeed <= MINIMUM_SLEEP) {
