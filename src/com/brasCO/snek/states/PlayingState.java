@@ -6,8 +6,10 @@ import com.brasCO.snek.movement.Direction;
 import com.brasCO.snek.movement.Position;
 import com.brasCO.snek.paths.ImagePaths;
 import com.brasCO.snek.paths.SoundPaths;
+import com.brasCO.snek.score.Score;
 import com.brasCO.snek.snake.Snake;
 import com.brasCO.snek.ui.Grid;
+import com.brasCO.snek.ui.ScoreHUD;
 import com.brasCO.snek.ui.SoundManager;
 import com.codeforall.simplegraphics.pictures.Picture;
 
@@ -19,13 +21,22 @@ public final class PlayingState implements State {
     private GameKeyboard keyboard;
     private Food food;
     private SoundManager sound;
+    private Score score;
+    private ScoreHUD scoreHUD;
+
     private long snakeLastMove;
+    private int timesEaten = 0;
 
     private static final int STARTING_SLEEP = 250;
     private static final int MINIMUM_SLEEP = 100;
     private static final int SLEEP_CHECKPOINT = 180;
     private static final double BIG_MULTIPLIER = 0.03;
     private static final double SMALL_MULTIPLIER = 0.01;
+
+    private static final int REGULAR_POINTS = 100;
+    private static final int DOUBLE_POINTS = REGULAR_POINTS * 2;
+    private static final int STREAK_POINTS = REGULAR_POINTS * 5;
+    private static final int STREAK_CHECKPOINT = 10;
 
     private int currentSpeed = STARTING_SLEEP;
 
@@ -38,12 +49,19 @@ public final class PlayingState implements State {
         picture = new Picture(0, 0, ImagePaths.ARENA.getImagePath());
         picture.draw();
         sound.playMusic(SoundPaths.GAME_SOUNDTRACK.getSoundPath(), 0);
+
         grid = new Grid();
         snake = new Snake(grid, Direction.LEFT);
         food = new Food(grid, snake.getSnake());
+
         keyboard = new GameKeyboard(snake);
         keyboard.init();
+
         snakeLastMove = System.currentTimeMillis();
+
+        score = new Score();
+        scoreHUD = new ScoreHUD();
+        scoreHUD.draw();
 
     }
 
@@ -63,7 +81,16 @@ public final class PlayingState implements State {
                 }
             }
 
+
             if (snake.getHead().equals(food.getPosition())) {
+                timesEaten++;
+                    if (timesEaten >= STREAK_CHECKPOINT) {
+                        score.addPoints(DOUBLE_POINTS);
+                        timesEaten = 0;
+                    } else {
+                        score.addPoints(REGULAR_POINTS);
+                    }
+                scoreHUD.update(score.getPoints());
                 food.respawn(snake.getSnake());
                 snake.grow();
                 if (currentSpeed <= MINIMUM_SLEEP) {
@@ -87,6 +114,7 @@ public final class PlayingState implements State {
         food.delete();
         picture.delete();
         keyboard.delete();
+        scoreHUD.delete();
     }
 
     @Override
