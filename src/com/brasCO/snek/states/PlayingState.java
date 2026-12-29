@@ -18,7 +18,7 @@ public final class PlayingState implements State {
     private long snakeLastMove;
 
     private static final int STARTING_SLEEP = 250;
-    private static final int MINIMUM_SLEEP = 50;
+    private static final int MINIMUM_SLEEP = 100;
     private static final int SLEEP_CHECKPOINT = 180;
     private static final double BIG_MULTIPLIER = 0.03;
     private static final double SMALL_MULTIPLIER = 0.01;
