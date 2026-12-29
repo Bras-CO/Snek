@@ -13,11 +13,26 @@ Made by **Joel Araújo** during the Code for All_ Software Engineering & AI boot
 - 🎮 Smooth tick-based game loop (~60 updates per second)
 - 🐍 Sprite-based snake with a sliding head, proper corners and a tail that follows the body
 - 🌀 No walls: go off one side and you come back on the other
-- 🍎 Food that never spawns on the snake or in the corners
+- 🍫 Three foods, each with its own points (see below)
+- 🏆 A live score, with double points on every 10th cacao
 - ⚡ Speed goes up as the snake grows
 - 💀 Game over when you bite yourself: the board freezes under a Game Over overlay
-- 📜 Main menu with an animated selector arrow
+- 📜 Main menu with a selector arrow, plus How to Play, Highscores and Credits screens
+- 🔊 Sound settings, with separate volume for music and effects
+- 🖱️ Clickable GitHub button on the Credits screen
 - 🎶 Original menu theme and an ~8-minute in-game soundtrack, produced by me in FL Studio
+
+> The Highscores screen is there, but scores aren't saved yet. That's coming soon.
+
+## 🍽️ The food
+
+| Food | Points | When it shows up |
+|---|---|---|
+| 🍫 Cacao | +100 | There's always one in the arena |
+| 🌽 Golden maize | +500 | 20% chance each time you eat a cacao |
+| 🔴 Red pill | -200 | 15% chance each time you eat a cacao |
+
+Only one special food can be out at a time, and your score never goes below zero. Only cacao makes the snake grow.
 
 ## 🕹️ Controls
 
@@ -25,7 +40,9 @@ Made by **Joel Araújo** during the Code for All_ Software Engineering & AI boot
 |---|---|
 | ⬆️ ⬇️ ⬅️ ➡️ | Move the snake / move through the menu |
 | Enter | Select a menu option |
-| Esc | Restart after Game Over |
+| ⬅️ ➡️ | Change the volume in the sound settings |
+| Esc | Go back to the main menu |
+| Mouse click | Open my GitHub from the Credits screen |
 
 ## 🚀 How to run
 
@@ -47,46 +64,69 @@ Made by **Joel Araújo** during the Code for All_ Software Engineering & AI boot
 
 ```
 src/com/brasCO/snek/
-├── Main.java            → entry point
-├── Game.java            → the game loop + state switching
-├── Snake.java           → movement, growing, sprites, self-collision
-├── Food.java            → spawning and respawning food
-├── Position.java        → a cell on the grid (col, row)
-├── Direction.java       → UP / DOWN / LEFT / RIGHT + their keys
-├── SnakeSprites.java    → every snake sprite and its file path
-├── GameKeyboard.java    → arrow-key input for gameplay
+├── Main.java                 → entry point
+├── Game.java                 → the game loop + state switching
+├── food/
+│   ├── Food.java             → abstract parent: position, picture and points
+│   ├── Cacao.java
+│   ├── GoldenMaize.java
+│   ├── RedPill.java
+│   ├── FoodType.java         → the image and points of each food
+│   └── FoodFactory.java      → decides which food gets created
+├── input/
+│   └── GameKeyboard.java     → arrow-key input for gameplay
+├── movement/
+│   ├── Direction.java        → UP / DOWN / LEFT / RIGHT + their keys
+│   └── Position.java         → a cell on the grid (col, row)
+├── paths/
+│   ├── ImagePaths.java       → every image and its file path
+│   ├── SnakeSprites.java     → every snake sprite and its file path
+│   └── SoundPaths.java       → every sound, and if it's music or an effect
+├── score/
+│   └── Score.java            → counts the points
+├── snake/
+│   └── Snake.java            → movement, growing and sprites
 ├── states/
-│   ├── State.java       → enter / update / exit contract
+│   ├── State.java            → enter / update / exit contract
 │   ├── MenuState.java
-│   ├── PlayingState.java
-│   └── GameOverState.java
+│   ├── PlayingState.java     → the game itself: moving, eating, colliding
+│   ├── GameOverState.java
+│   ├── InfoState.java        → How to Play and Highscores
+│   ├── SoundSettingsState.java
+│   └── CreditsState.java
 └── ui/
-    ├── Grid.java        → the 28×14 board and cell → pixel math
-    └── SoundManager.java→ music and sound effects
+    ├── Grid.java             → the 28×14 board and cell → pixel math
+    ├── ScoreHUD.java         → draws the score plaque
+    └── SoundManager.java     → music, sound effects and volume
 resources/
-├── images/              → arena, menu, overlays and snake sprites
-└── sounds/music/        → menu theme + gameplay soundtrack
+├── images/                   → arena, menus, food, snake, HUD and effects
+└── sounds/                   → music and sound effects
 ```
 
 ## 🧠 What I practiced
 
-- **State pattern:** each screen (menu, playing, game over) is its own class with `enter()`, `update()` and `exit()`, and `update()` returns the next state
+- **State pattern:** each screen is its own class with `enter()`, `update()` and `exit()`, and `update()` returns the next state
+- **Factory pattern:** `FoodFactory` decides which food to create, and the rest of the game only knows it got a `Food`
+- **Inheritance and abstract classes:** `Food` does what every food has in common, and each child says what's different
 - **Tick-based game loop:** fixed update rate, with the snake moving on its own timer so speed can ramp up
 - **OOP and encapsulation:** Position as plain data with `equals`/`hashCode`, enums carrying data, each class owning its own job
 - **Collections:** `LinkedList` for the snake body, adding to the front and removing from the back
 - **Cleaning up after myself:** deleting pictures from the screen vs clearing lists in memory, removing keyboard listeners between states
-- **Java Sound API:** loading and looping audio with `Clip`
+- **Listeners:** reacting to the keyboard and the mouse, and removing them when a screen closes
+- **Java Sound API:** loading, looping and changing the volume of audio with `Clip`
 
 ## 🛣️ Roadmap
 
-- [ ] Sound effects (eating, game over, menu clicks)
-- [ ] Score + highscores
-- [ ] Sound, How to Play and Credits screens
+- [ ] Special food that disappears after 10 seconds, with a countdown ring
+- [ ] Two hearts: the red pill takes one, lose both and it's game over
+- [ ] Saved highscores
+- [ ] In-game sound effects
 - [ ] Smooth (interpolated) movement instead of cell-by-cell steps
+- [ ] Moving torches, spawn effects and a pause screen
 - [ ] Runnable JAR on GitHub Releases
 
 ## 🙏 Credits
 
 - **Code, game design & music:** Joel Araújo
-- **Snake sprites & art:** generated with AI image tools, then cleaned up and resized for the game
+- **Art:** generated with AI image tools, then cleaned up and resized for the game
 - **Graphics library:** Code for All_ `simplegraphics`
