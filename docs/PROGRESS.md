@@ -17,6 +17,7 @@
 - [Intermission](#-intermission)
 - [Chapter 7: So Much for the Intermission](#-chapter-7-so-much-for-the-intermission)
 - [Chapter 8: Click Me!](#-chapter-8-click-me)
+- [Chapter 9: The Food Factory](#-chapter-9-the-food-factory)
 - [🧠 Learning Experiences](#-learning-experiences)
 - [📊 Status Board](#-status-board)
 
@@ -221,6 +222,41 @@ None of it is in the game yet. But I can see where this is going, and I can't wa
 
 ---
 
+## 🌽 Chapter 9: The Food Factory
+**Tue, 29 Dec**, *1:33 AM to 4:35 AM*
+
+Proud, in the zone, and having fun. That was the whole night.
+
+**Warm-up.** The snake's top speed went from 20 cells a second to 10, so long games are actually playable now. Then I organized the whole project into packages, because everything was sitting in one big pile.
+
+**The score.** I came up with the counting myself: keep track of how many times the snake eats, check it early, and every 10th food pays double.
+
+My first version had a small problem, though. I wasn't properly thinking about it yet, I was just trying to lay down my idea, and it **multiplied the whole score** every time I ate. By the 11th cacao, I would've had **-1,474,836,480 points**. 💀 An `int` can only count so high before it flips to negative.
+
+Now the food's points get multiplied, not the total.
+
+**The plaque.** Next, a gold score plaque up in the corner. It gave me trouble twice. First it was `null`, and I knew why as soon as I checked the logs: I never instantiated the HUD. Then it showed up, but stayed on `00000000` while I was eating, because I only told it the score **once**, when the game started. The plaque doesn't watch the score. Every time the points change, I have to tell it.
+
+**Inheritance.** This is the one I'm most proud of. I could've done the foods with just an enum, but I wanted inheritance, to practice it and because it made more sense to me. So `Food` became **abstract**, and `Cacao`, `GoldenMaize` and `RedPill` are its children. I hadn't used `super` in a good while!
+
+**The factory.** To me, a factory was the place where the actual things get created, in this case the food. That's right, but I got a bit lost on the way: *"doesn't FoodFactory need to extend Food?"* Nope. A maize **is a** food. A bakery isn't bread.
+
+Now the game just says "give me a food" and has no idea which one it's getting. And every time you eat, the factory rolls the dice:
+
+- 🌽 20% chance of a **golden maize**: +500 points
+- 🔴 15% chance of a **red pill**: -200 points
+- And the rest of the time, nothing
+
+**The best moment:** finally seeing the different foods spawn, and watching the score go up. 🔥
+
+**On doing it alone:** if 1 is my first nights on Snek and 10 is a different person, tonight I'm an **8**.
+
+Next up: the maize timer, hearts, saved highscores, moving torches, sound effects... I want all of it.
+
+*To be continued...*
+
+---
+
 ## 🧠 Learning Experiences
 
 *The walls I hit and how I got over them.*
@@ -251,6 +287,11 @@ None of it is in the game yet. But I can see where this is going, and I can't wa
 | 22 | The button reacted to clicks far away from it | "One `if` for x, one for y" | Each `if` only checked half of the box | All four sides have to be true **at the same time**: one `if` with `&&` |
 | 23 | Clicks landed lower than they should | "The mouse uses the same coordinates as my pictures" | The mouse counts from the top of the window, title bar included | Leave some room for it when checking the y |
 | 24 | Opening a browser could crash the game | "Every computer can do this" | Not every system supports Java's `Desktop` | Ask first with `isDesktopSupported()` |
+| 25 | The score exploded and then went negative | "I'm just laying down the idea" | I was multiplying the whole total, and an `int` flips to negative when it gets too big | Multiply what the **food** is worth, then add it |
+| 26 | The plaque stayed on zero while I was eating | "I didn't instantiate the HUD" | That was the first bug. After fixing it, I was only updating it once, in `enter()` | Drawing something doesn't make it watch your data. Tell it every time it changes |
+| 27 | Mixed up the factory and the food | "Doesn't `FoodFactory` need to extend `Food`?" | A factory makes food, it isn't one | Only extend when one thing **is a** kind of the other |
+| 28 | The special food got mixed up with the normal one | "Pass it from one variable to the other" | The cacao ended up in the wrong variable, and the other one could be `null` and crash the game | Two different things, two variables that never touch each other |
+| 29 | The score could still go below zero | "If it's below 0, set it to 0" | I was checking **before** adding the points | Change the value first, check it after |
 
 ### Patterns I actually understand now
 - **State pattern:** each screen runs itself, and `update()` returns who's next
@@ -258,6 +299,8 @@ None of it is in the game yet. But I can see where this is going, and I can't wa
 - **Passing things down instead of making new ones:** one SoundManager and one game handed from state to state
 - **Enums that carry data:** each constant knows its own path, and looping through `values()` does the boring work for me
 - **Listeners:** the keyboard and the mouse work the same way, I say what I care about and they call me
+- **Inheritance:** the parent does what every food has in common, and each child only says what's different
+- **Factory pattern:** one class decides what gets created, and the rest of the game doesn't need to know
 
 ---
 
@@ -281,18 +324,20 @@ None of it is in the game yet. But I can see where this is going, and I can't wa
 - [x] Menu sound effects
 - [x] All image and sound paths moved into enums
 - [x] Credits screen with a clickable GitHub button
+- [x] Slower top speed
+- [x] Project organized into packages
+- [x] Score, with double points on every 10th food
+- [x] Score plaque
+- [x] Food factory with inheritance: cacao, golden maize and red pill
 
 ### 🔜 Next
-- [ ] Slow the game down a little
-- [ ] Score: points for every food, shown on the new score plaque
-- [ ] Food factory: different foods that spawn every once in a while
-  - [ ] 🌽 Golden maize: worth more points, with a countdown before it disappears
-  - [ ] ☠️ Bad food: costs you a heart
-- [ ] ❤️❤️ Two hearts: lose both and it's game over
+- [ ] ⏱️ Special food disappears after 10 seconds, with the countdown ring on the maize
+- [ ] Special food never spawns on top of the cacao
+- [ ] ❤️❤️ Two hearts: the red pill takes one, lose both and it's game over
 - [ ] Saved highscores on the Highscores screen, with a New High Score panel
 - [ ] In-game sound effects
 - [ ] Smooth movement (interpolation), head first
-- [ ] Polish: moving torches, spawn sparkles, floating points, red flash when hurt, pause
+- [ ] Polish: moving torches, spawn sparkles, floating x2 and x5, red flash when hurt, pause
 - [ ] Runnable JAR on GitHub Releases
 
 ### 💭 Someday
