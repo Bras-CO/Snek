@@ -79,11 +79,13 @@ public final class CreditsState implements State, MouseHandler, KeyboardHandler 
     public void mouseClicked(MouseEvent mouseEvent) {
         if (mouseEvent.getX() > GIT_BOX_X[0] && mouseEvent.getX() < GIT_BOX_X[1]
                 && mouseEvent.getY() > GIT_BOX_Y[0] && mouseEvent.getY() < GIT_BOX_Y[1]) {
-            try {
-                desktop = Desktop.getDesktop();
-                desktop.browse(URI.create("https://github.com/Bras-CO"));
-            } catch (IOException e) {
-                System.out.println("Could not open the broswer");
+            if (Desktop.isDesktopSupported()) {
+                try {
+                    desktop = Desktop.getDesktop();
+                    desktop.browse(URI.create("https://github.com/Bras-CO"));
+                } catch (IOException e) {
+                    System.out.println("Could not open the browser");
+                }
             }
         }
     }
