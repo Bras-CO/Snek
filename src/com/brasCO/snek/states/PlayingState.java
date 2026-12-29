@@ -112,6 +112,13 @@ public final class PlayingState implements State {
                     currentSpeed = (int) (currentSpeed - (STARTING_SLEEP * SMALL_MULTIPLIER));
                 }
             }
+
+            if (specialFood != null && snake.getHead().equals(specialFood.getPosition())) {
+                score.addPoints(specialFood.getPoints());
+                scoreHUD.update(score.getPoints());
+                specialFood.delete();
+                specialFood = null;
+            }
             snakeLastMove = currentTime;
         }
 
