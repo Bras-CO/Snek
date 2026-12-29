@@ -12,6 +12,7 @@ public enum ImagePaths {
     ARENA("images/menus/arena1.png"),
     CACAO("images/food/cacao.png"),
     RED_PILL("images/food/red_pill.png"),
+    MAIZE("images/food/golden_maize.png"),
     SCORE_HUD("images/hud/snake_hud_assets/score/score_hud.png");
 
     private final String path;

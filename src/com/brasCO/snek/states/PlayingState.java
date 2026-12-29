@@ -1,6 +1,8 @@
 package com.brasCO.snek.states;
 
+import com.brasCO.snek.food.Cacao;
 import com.brasCO.snek.food.Food;
+import com.brasCO.snek.food.FoodFactory;
 import com.brasCO.snek.input.GameKeyboard;
 import com.brasCO.snek.movement.Direction;
 import com.brasCO.snek.movement.Position;
@@ -20,6 +22,7 @@ public final class PlayingState implements State {
     private Grid grid;
     private GameKeyboard keyboard;
     private Food food;
+    private FoodFactory foodFactory;
     private SoundManager sound;
     private Score score;
     private ScoreHUD scoreHUD;
@@ -52,7 +55,8 @@ public final class PlayingState implements State {
 
         grid = new Grid();
         snake = new Snake(grid, Direction.LEFT);
-        food = new Food(grid, snake.getSnake());
+        food = new FoodFactory(grid).createFood(snake.getSnake());
+
 
         keyboard = new GameKeyboard(snake);
         keyboard.init();
