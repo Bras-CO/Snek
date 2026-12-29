@@ -6,7 +6,6 @@ public class Score {
 
     public void addPoints(int howManyPoints) {
             points += howManyPoints;
-        System.out.println(points);
     }
 
     public int getPoints() {
