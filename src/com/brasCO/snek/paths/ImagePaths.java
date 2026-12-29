@@ -6,9 +6,9 @@ public enum ImagePaths {
     HIGHSCORES("images/menus/highscores.png"),
     HOW_TO_PLAY("images/menus/howtoplay.png"),
     CREDITS("images/menus/credits.png"),
-    PRESS_ESC("images/effects/snake_extra_effects/overlays/press_esc.png"),
-    GAME_OVER("images/effects/snake_extra_effects/overlays/game_over_overlay.png"),
-    ARROW("images/effects/snake_extra_effects/overlays/arrow.png"),
+    PRESS_ESC("images/effects/overlays/press_esc.png"),
+    GAME_OVER("images/effects/overlays/game_over_overlay.png"),
+    ARROW("images/effects/overlays/arrow.png"),
     ARENA("images/menus/arena1.png"),
     CACAO("images/food/cacao.png"),
     RED_PILL("images/food/red_pill.png");
