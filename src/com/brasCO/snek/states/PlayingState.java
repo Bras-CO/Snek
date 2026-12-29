@@ -23,7 +23,6 @@ public final class PlayingState implements State {
     private Score score;
 
     private long snakeLastMove;
-    private boolean isEaten = false;
     private int timesEaten = 0;
 
     private static final int STARTING_SLEEP = 250;
@@ -32,10 +31,10 @@ public final class PlayingState implements State {
     private static final double BIG_MULTIPLIER = 0.03;
     private static final double SMALL_MULTIPLIER = 0.01;
 
-    private static final int REGULAR_POINTS = 10;
+    private static final int REGULAR_POINTS = 100;
     private static final int DOUBLE_POINTS = REGULAR_POINTS * 2;
     private static final int STREAK_POINTS = REGULAR_POINTS * 5;
-    private static final int STREAK_CHECKPOINT = 10;
+    private static final int STREAK_CHECKPOINT = 9;
 
     private int currentSpeed = STARTING_SLEEP;
 
@@ -78,22 +77,13 @@ public final class PlayingState implements State {
                 }
             }
 
-            if (isEaten) {
-                timesEaten++;
-                isEaten = false;
-            }
 
             if (snake.getHead().equals(food.getPosition())) {
-                    if (score.getPoints() >= 0) {
-                        score.addPoints(REGULAR_POINTS);
-                    } else {
-                        if (timesEaten > STREAK_CHECKPOINT * 2) {
-                            score.addPoints(STREAK_POINTS);
-                        } else if (timesEaten > STREAK_CHECKPOINT){
-                            score.addPoints(DOUBLE_POINTS);
-                        }
+                timesEaten++;
+                    if (timesEaten >= STREAK_CHECKPOINT) {
+                        score.addPoints(DOUBLE_POINTS);
+                        timesEaten = 0;
                     }
-                    isEaten = true;
                 food.respawn(snake.getSnake());
                 snake.grow();
                 if (currentSpeed <= MINIMUM_SLEEP) {
