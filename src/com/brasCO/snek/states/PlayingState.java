@@ -1,6 +1,5 @@
 package com.brasCO.snek.states;
 
-import com.brasCO.snek.food.Cacao;
 import com.brasCO.snek.food.Food;
 import com.brasCO.snek.food.FoodFactory;
 import com.brasCO.snek.input.GameKeyboard;
@@ -37,8 +36,8 @@ public final class PlayingState implements State {
     private static final double SMALL_MULTIPLIER = 0.01;
 
     private static final int REGULAR_POINTS = 100;
-    private static final int DOUBLE_POINTS = REGULAR_POINTS * 2;
-    private static final int STREAK_POINTS = REGULAR_POINTS * 5;
+    private static final int DOUBLE_POINTS = 2;
+    private static final int STREAK_POINTS = 5;
     private static final int STREAK_CHECKPOINT = 10;
 
     private int currentSpeed = STARTING_SLEEP;
@@ -55,7 +54,8 @@ public final class PlayingState implements State {
 
         grid = new Grid();
         snake = new Snake(grid, Direction.LEFT);
-        food = new FoodFactory(grid).createFood(snake.getSnake());
+        foodFactory = new FoodFactory(grid);
+        food = foodFactory.createFood(snake.getSnake());
 
 
         keyboard = new GameKeyboard(snake);
@@ -89,13 +89,14 @@ public final class PlayingState implements State {
             if (snake.getHead().equals(food.getPosition())) {
                 timesEaten++;
                     if (timesEaten >= STREAK_CHECKPOINT) {
-                        score.addPoints(DOUBLE_POINTS);
+                        score.addPoints(food.getPoints() * DOUBLE_POINTS);
                         timesEaten = 0;
                     } else {
-                        score.addPoints(REGULAR_POINTS);
+                        score.addPoints(food.getPoints());
                     }
                 scoreHUD.update(score.getPoints());
-                food.respawn(snake.getSnake());
+                food.delete();
+                food = foodFactory.createFood(snake.getSnake());
                 snake.grow();
                 if (currentSpeed <= MINIMUM_SLEEP) {
                     currentSpeed = MINIMUM_SLEEP;
