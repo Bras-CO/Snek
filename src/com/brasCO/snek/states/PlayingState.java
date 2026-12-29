@@ -114,6 +114,7 @@ public final class PlayingState implements State {
         food.delete();
         picture.delete();
         keyboard.delete();
+        scoreHUD.delete();
     }
 
     @Override
