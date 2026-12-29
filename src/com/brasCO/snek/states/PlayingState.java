@@ -83,6 +83,8 @@ public final class PlayingState implements State {
                     if (timesEaten >= STREAK_CHECKPOINT) {
                         score.addPoints(DOUBLE_POINTS);
                         timesEaten = 0;
+                    } else {
+                        score.addPoints(REGULAR_POINTS);
                     }
                 food.respawn(snake.getSnake());
                 snake.grow();
