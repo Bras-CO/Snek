@@ -7,17 +7,23 @@ import com.codeforall.simplegraphics.pictures.Picture;
 
 import java.util.LinkedList;
 
-public class Food {
+public abstract class Food {
 
     private Position position;
-    private Picture picture;
-    private Grid grid;
+    private final Picture picture;
+    private final Grid grid;
+    private final FoodType foodType;
 
-    public Food(Grid grid, LinkedList<Position> occupiedPositions) {
+    public Food(Grid grid, LinkedList<Position> occupiedPositions, FoodType foodType) {
         this.grid = grid;
+        this.foodType = foodType;
         getRandomMovement(occupiedPositions);
-        picture = new Picture(grid.colToX(position.getCol()), grid.rowToY(position.getRow()), ImagePaths.CACAO.getImagePath());
+        picture = new Picture(grid.colToX(position.getCol()), grid.rowToY(position.getRow()), foodType.getImagepath());
         picture.draw();
+    }
+
+    public int getPoints() {
+        return foodType.getPoints();
     }
 
     private void getRandomMovement(LinkedList<Position> occupiedPositions) {

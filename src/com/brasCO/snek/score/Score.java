@@ -6,6 +6,10 @@ public class Score {
 
     public void addPoints(int howManyPoints) {
             points += howManyPoints;
+
+        if (points < 0) {
+            points = 0;
+        }
     }
 
     public int getPoints() {
