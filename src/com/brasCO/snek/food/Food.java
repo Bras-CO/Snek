@@ -53,10 +53,24 @@ public abstract class Food {
 
     }
 
+    public long getTimeLeft() {
+        return durationMS - (System.currentTimeMillis() - timeBorn);
+    }
+
     public boolean timeExpired() {
         long timeAlive = System.currentTimeMillis() - timeBorn;
         return timeAlive >= durationMS;
     }
+
+    protected int getFoodX() {
+        return picture.getX();
+    }
+
+    protected int getFoodY() {
+        return picture.getY();
+    }
+
+    public void updateTimerPath(){}
 
     public void delete() {
         picture.delete();
