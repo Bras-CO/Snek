@@ -22,9 +22,9 @@ public class FoodFactory {
     public Food createSpecialFood(LinkedList<Position> occupiedPosition) {
         double roll = Math.random();
 
-        if (roll < 0.2) {
+        if (roll < 0.25) {
             return new GoldenMaize(grid, occupiedPosition);
-        } else if (roll < 0.35) {
+        } else if (roll < 0.45) {
             return new RedPill(grid, occupiedPosition);
         }
         else {
