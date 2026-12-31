@@ -103,6 +103,10 @@ public final class PlayingState implements State {
                 if (specialFood == null) {
                     specialFood = foodFactory.createSpecialFood(snake.getSnake());
                 }
+                if (specialFood != null && specialFood.getPosition().equals(food.getPosition())) {
+                    specialFood.delete();
+                    specialFood = foodFactory.createSpecialFood(snake.getSnake());
+                }
                 snake.grow();
                 if (currentSpeed <= MINIMUM_SLEEP) {
                     currentSpeed = MINIMUM_SLEEP;

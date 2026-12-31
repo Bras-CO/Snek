@@ -8,8 +8,6 @@ import java.util.LinkedList;
 public class FoodFactory {
 
     private final Grid grid;
-    private Food food;
-
 
     public FoodFactory(Grid grid) {
         this.grid = grid;
@@ -25,7 +23,7 @@ public class FoodFactory {
         if (roll < 0.25) {
             return new GoldenMaize(grid, occupiedPosition);
         } else if (roll < 0.45) {
-            return new RedPill(grid, occupiedPosition);
+            return new ChilliPepper(grid, occupiedPosition);
         }
         else {
             return null;

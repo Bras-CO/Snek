@@ -4,7 +4,7 @@ import com.brasCO.snek.paths.ImagePaths;
 
 public enum FoodType {
     CACAO(ImagePaths.CACAO.getImagePath(), 100),
-    RED_PILL(ImagePaths.RED_PILL.getImagePath(), -200),
+    CHILLI_PEPPER(ImagePaths.CHILLI_PEPPER.getImagePath(), -200),
     MAIZE(ImagePaths.MAIZE.getImagePath(), 500);
 
     private final String imagepath;
