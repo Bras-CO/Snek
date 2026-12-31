@@ -58,6 +58,14 @@ public abstract class Food {
         return timeAlive >= durationMS;
     }
 
+    protected int getFoodX() {
+        return picture.getX();
+    }
+
+    protected int getFoodY() {
+        return picture.getY();
+    }
+
     public void delete() {
         picture.delete();
     }
