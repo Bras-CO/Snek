@@ -121,6 +121,9 @@ public final class PlayingState implements State {
                 specialFood.delete();
                 specialFood = null;
             }
+            if (specialFood != null) {
+                specialFood.updateTimerPath();
+            }
 
             if (specialFood != null && snake.getHead().equals(specialFood.getPosition())) {
                 score.addPoints(specialFood.getPoints());
