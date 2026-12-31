@@ -32,7 +32,6 @@ public final class PlayingState implements State {
 
     private long snakeLastMove;
     private int timesEaten = 0;
-    private boolean isEaten = false;
 
     private static final int STARTING_SLEEP = 250;
     private static final int MINIMUM_SLEEP = 100;
@@ -91,7 +90,6 @@ public final class PlayingState implements State {
 
 
             if (snake.getHead().equals(food.getPosition())) {
-                isEaten = true;
                 timesEaten++;
                     if (timesEaten >= STREAK_CHECKPOINT) {
                         score.addPoints(food.getPoints() * DOUBLE_POINTS);
@@ -115,18 +113,19 @@ public final class PlayingState implements State {
                 }
             }
 
+            if (specialFood != null && specialFood.timeExpired()){
+                specialFood.delete();
+                specialFood = null;
+            }
+
             if (specialFood != null && snake.getHead().equals(specialFood.getPosition())) {
-                isEaten = true;
                 score.addPoints(specialFood.getPoints());
                 scoreHUD.update(score.getPoints());
                 specialFood.delete();
                 specialFood = null;
             }
             snakeLastMove = currentTime;
-            System.out.println(isEaten);
         }
-        isEaten = false;
-
         return this;
 
     }
