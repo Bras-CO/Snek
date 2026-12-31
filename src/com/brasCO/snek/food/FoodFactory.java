@@ -10,6 +10,7 @@ public class FoodFactory {
     private final Grid grid;
     private Food food;
 
+
     public FoodFactory(Grid grid) {
         this.grid = grid;
     }

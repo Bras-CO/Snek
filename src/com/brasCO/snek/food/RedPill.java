@@ -9,8 +9,9 @@ public class RedPill extends Food {
 
 
     private static final FoodType FOOD_TYPE = FoodType.RED_PILL;
+    protected static final int PILL_MILLISECONDS = 10000;
 
     public RedPill(Grid grid, LinkedList<Position> occupiedPositions) {
-        super(grid, occupiedPositions, FOOD_TYPE);
+        super(grid, occupiedPositions, FOOD_TYPE, PILL_MILLISECONDS);
     }
 }
