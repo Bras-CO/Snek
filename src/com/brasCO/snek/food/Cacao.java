@@ -10,6 +10,6 @@ public class Cacao extends Food{
     private static final FoodType FOOD_TYPE = FoodType.CACAO;
 
     public Cacao(Grid grid, LinkedList<Position> occupiedPositions) {
-        super(grid, occupiedPositions, FOOD_TYPE);
+        super(grid, occupiedPositions, FOOD_TYPE, 0);
     }
 }

@@ -1,7 +1,6 @@
 package com.brasCO.snek.food;
 
 import com.brasCO.snek.movement.Position;
-import com.brasCO.snek.paths.ImagePaths;
 import com.brasCO.snek.ui.Grid;
 import com.codeforall.simplegraphics.pictures.Picture;
 
@@ -14,12 +13,17 @@ public abstract class Food {
     private final Grid grid;
     private final FoodType foodType;
 
-    public Food(Grid grid, LinkedList<Position> occupiedPositions, FoodType foodType) {
+    private final long timeBorn;
+    private final int durationMS;
+
+    public Food(Grid grid, LinkedList<Position> occupiedPositions, FoodType foodType, int durationMS) {
         this.grid = grid;
         this.foodType = foodType;
         getRandomMovement(occupiedPositions);
         picture = new Picture(grid.colToX(position.getCol()), grid.rowToY(position.getRow()), foodType.getImagepath());
         picture.draw();
+        timeBorn = System.currentTimeMillis();
+        this.durationMS = durationMS;
     }
 
     public int getPoints() {
@@ -47,6 +51,11 @@ public abstract class Food {
         getRandomMovement(occupiedPositions);
         picture.translate(grid.colToX(position.getCol()) - picture.getX(), grid.rowToY(position.getRow()) - picture.getY());
 
+    }
+
+    public boolean timeExpired() {
+        long timeAlive = System.currentTimeMillis() - timeBorn;
+        return timeAlive >= durationMS;
     }
 
     public void delete() {

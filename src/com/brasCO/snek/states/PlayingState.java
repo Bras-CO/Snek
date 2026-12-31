@@ -113,6 +113,11 @@ public final class PlayingState implements State {
                 }
             }
 
+            if (specialFood != null && specialFood.timeExpired()){
+                specialFood.delete();
+                specialFood = null;
+            }
+
             if (specialFood != null && snake.getHead().equals(specialFood.getPosition())) {
                 score.addPoints(specialFood.getPoints());
                 scoreHUD.update(score.getPoints());
@@ -121,8 +126,6 @@ public final class PlayingState implements State {
             }
             snakeLastMove = currentTime;
         }
-
-
         return this;
 
     }
