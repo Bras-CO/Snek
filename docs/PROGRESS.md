@@ -18,6 +18,7 @@
 - [Chapter 7: So Much for the Intermission](#-chapter-7-so-much-for-the-intermission)
 - [Chapter 8: Click Me!](#-chapter-8-click-me)
 - [Chapter 9: The Food Factory](#-chapter-9-the-food-factory)
+- [Chapter 10: Racing the Clock](#-chapter-10-racing-the-clock)
 - [🧠 Learning Experiences](#-learning-experiences)
 - [📊 Status Board](#-status-board)
 
@@ -257,6 +258,42 @@ Next up: the maize timer, hearts, saved highscores, moving torches, sound effect
 
 ---
 
+## ⏰ Chapter 10: Racing the Clock
+**Thu, 31 Dec**, *1:27 AM to 3:40 AM*
+
+The mission: special food that disappears if you don't eat it in time. Frustrating while I was stuck, and just pure relief when it finally worked, if I'm keeping it a buck. 😅
+
+**The plan I got right.** Each food carries its own timer, and each one decides how long it lasts. That idea was there from the start and it never changed.
+
+**The part I didn't.** I couldn't get the counting to work. First I counted ticks, and got stuck because nothing was actually doing the counting. Then I took the time the food was born and added 1 to it, waiting for it to match how long the food lasts. That number was in the **trillions**, and I was waiting for it to be 6000. 💀
+
+Two things made it click: writing it wrong a few times, and looking at `snakeLastMove`. I had already built a timer in this game! The snake doesn't count anything. It remembers **when** it last moved, then checks the clock again to see how long ago that was.
+
+The food does the same now: the time it is, minus the time it was born.
+
+**Then it crashed.** I read the error and knew `specialFood` was `null`, but I couldn't figure out *why*, so I tried moving the `if` further down. Same crash. Turns out the `null` wasn't a mistake. Most of the time there's just no special food out there, and I have to check for that **before** I ask it anything.
+
+**Balancing.** I played up to around 15,000 points, for science, and changed the numbers:
+
+- 🌽 Golden maize: 25% chance, gone in **5 seconds**
+- 🌶️ The bad one: 20% chance, gone in **7.5 seconds**
+
+**No more sharing a tile.** Special food could land on top of the cacao. The first idea was to make another list for it, but I already have so many lists. There had to be a simpler way. And there was: one `if` after they spawn. If they're on the same tile, the special one goes away and the factory rolls again.
+
+I also typed `&` instead of `&&` in that `if`, which would've crashed the game. I call that one 3:30 AM syndrome.
+
+**The new food.** This is what I'm most proud of tonight. The cacao and the maize got new art, and the red pill is gone. It's a **chilli pepper** now. 🌶️
+
+It just makes sense with the Aztec theme. Cacao, maize and chilli were all a big part of their culture, and in the myths, it's the feathered serpent who brings maize to the people. So a snake chasing corn around a temple fits better than I thought. 🐍
+
+**On doing it alone:** tonight was a **6.5**.
+
+Next up: the countdown ring on the maize. And I want to **record my own sounds** for the game, like the snake eating, and maybe a slither that plays every once in a while, so you really feel it moving.
+
+*To be continued...*
+
+---
+
 ## 🧠 Learning Experiences
 
 *The walls I hit and how I got over them.*
@@ -292,6 +329,10 @@ Next up: the maize timer, hearts, saved highscores, moving torches, sound effect
 | 27 | Mixed up the factory and the food | "Doesn't `FoodFactory` need to extend `Food`?" | A factory makes food, it isn't one | Only extend when one thing **is a** kind of the other |
 | 28 | The special food got mixed up with the normal one | "Pass it from one variable to the other" | The cacao ended up in the wrong variable, and the other one could be `null` and crash the game | Two different things, two variables that never touch each other |
 | 29 | The score could still go below zero | "If it's below 0, set it to 0" | I was checking **before** adding the points | Change the value first, check it after |
+| 30 | The food timer never ran out | "Add 1 every time and wait until it matches" | The time it was born isn't a counter, it's a moment on the clock | Remember **when** it started, then do *now* minus *then* |
+| 31 | Waiting for an exact time with `==` | "It'll get to 6000 at some point" | The game only checks every so often, so it can jump right over that number | Use `>=` for anything that has to do with time |
+| 32 | The game crashed asking the special food if it had expired | "It's `null` at a point where it shouldn't be" | It's `null` most of the time, and that's normal | Don't fight the `null`, check for it **first** |
+| 33 | One `&` instead of two | Nothing, it was 3:30 AM | `&` always checks both sides, so my `null` check wasn't protecting anything | `&&` stops as soon as the first part is false |
 
 ### Patterns I actually understand now
 - **State pattern:** each screen runs itself, and `update()` returns who's next
@@ -328,14 +369,16 @@ Next up: the maize timer, hearts, saved highscores, moving torches, sound effect
 - [x] Project organized into packages
 - [x] Score, with double points on every 10th food
 - [x] Score plaque
-- [x] Food factory with inheritance: cacao, golden maize and red pill
+- [x] Food factory with inheritance: cacao, golden maize and chilli pepper *(RIP red pill)*
+- [x] Special food disappears if you don't eat it in time
+- [x] Special food never shares a tile with the cacao
+- [x] New food art
 
 ### 🔜 Next
-- [ ] ⏱️ Special food disappears after 10 seconds, with the countdown ring on the maize
-- [ ] Special food never spawns on top of the cacao
-- [ ] ❤️❤️ Two hearts: the red pill takes one, lose both and it's game over
+- [ ] ⏱️ Countdown ring on the maize
+- [ ] ❤️❤️ Two hearts: the chilli pepper takes one, lose both and it's game over
 - [ ] Saved highscores on the Highscores screen, with a New High Score panel
-- [ ] In-game sound effects
+- [ ] In-game sound effects, recorded by me: eating, a slither every once in a while...
 - [ ] Smooth movement (interpolation), head first
 - [ ] Polish: moving torches, spawn sparkles, floating x2 and x5, red flash when hurt, pause
 - [ ] Runnable JAR on GitHub Releases

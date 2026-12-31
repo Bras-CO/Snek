@@ -13,7 +13,7 @@ Made by **Joel Araújo** during the Code for All_ Software Engineering & AI boot
 - 🎮 Smooth tick-based game loop (~60 updates per second)
 - 🐍 Sprite-based snake with a sliding head, proper corners and a tail that follows the body
 - 🌀 No walls: go off one side and you come back on the other
-- 🍫 Three foods, each with its own points (see below)
+- 🍫 Three foods, each with its own points, and two of them disappear if you're too slow (see below)
 - 🏆 A live score, with double points on every 10th cacao
 - ⚡ Speed goes up as the snake grows
 - 💀 Game over when you bite yourself: the board freezes under a Game Over overlay
@@ -29,8 +29,8 @@ Made by **Joel Araújo** during the Code for All_ Software Engineering & AI boot
 | Food | Points | When it shows up |
 |---|---|---|
 | 🍫 Cacao | +100 | There's always one in the arena |
-| 🌽 Golden maize | +500 | 20% chance each time you eat a cacao |
-| 🔴 Red pill | -200 | 15% chance each time you eat a cacao |
+| 🌽 Golden maize | +500 | 25% chance each time you eat a cacao, gone after 5 seconds |
+| 🌶️ Chilli pepper | -200 | 20% chance each time you eat a cacao, gone after 7.5 seconds |
 
 Only one special food can be out at a time, and your score never goes below zero. Only cacao makes the snake grow.
 
@@ -70,7 +70,7 @@ src/com/brasCO/snek/
 │   ├── Food.java             → abstract parent: position, picture and points
 │   ├── Cacao.java
 │   ├── GoldenMaize.java
-│   ├── RedPill.java
+│   ├── ChilliPepper.java
 │   ├── FoodType.java         → the image and points of each food
 │   └── FoodFactory.java      → decides which food gets created
 ├── input/
@@ -117,8 +117,8 @@ resources/
 
 ## 🛣️ Roadmap
 
-- [ ] Special food that disappears after 10 seconds, with a countdown ring
-- [ ] Two hearts: the red pill takes one, lose both and it's game over
+- [ ] Countdown ring on the golden maize
+- [ ] Two hearts: the chilli pepper takes one, lose both and it's game over
 - [ ] Saved highscores
 - [ ] In-game sound effects
 - [ ] Smooth (interpolated) movement instead of cell-by-cell steps
